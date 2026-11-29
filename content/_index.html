@@ -239,68 +239,78 @@ url = "/speak/"
   {{< cfp >}}
 
   <!-- UPDATES FORM: attendee sign-up until ticketing opens (copy doc, attendee form microcopy) -->
-  <section id="updates" class="ob-wrap ob-section split" aria-labelledby="updates-h" style="align-items: flex-start">
-    <div class="stack gap-4">
-      <p class="t-eyebrow t-spark">Passes open soon</p>
-      <h2 id="updates-h" class="t-display">Your next team is people you haven't met yet.</h2>
-      <p class="t-lead t-muted measure">Join the first OpenBuild in Atlanta. Learn something new. Meet the people you'll build with. Leave with something real.</p>
+  <section id="updates" class="ob-wrap ob-section stack gap-6" aria-labelledby="updates-h">
+    <div class="split" style="align-items: flex-end; gap: 16px 64px">
+      <div class="stack gap-4" style="flex: 1.4 1 480px">
+        <p class="t-eyebrow t-spark">Passes open soon</p>
+        <h2 id="updates-h" class="t-display">Be the first to know when passes open.</h2>
+      </div>
+      <p class="t-lead t-muted" style="flex: 1 1 360px">Join the list for OpenBuild Atlanta, fall 2027. We'll email you when passes go on sale, plus summit and speaker news.</p>
     </div>
-    <form class="form-card js-form" data-form="attendee" action="/api/forms" method="post" style="flex: 0 1 440px" novalidate>
+    <form class="form-card form-wide js-form" data-form="attendee" action="/api/forms" method="post" aria-labelledby="updates-h" novalidate>
       <input type="hidden" name="form" value="attendee">
       <div class="hp-field" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="field" for="a-name">First name<input id="a-name" name="name" type="text" autocomplete="given-name" required></label>
-      <label class="field" for="a-email">Email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
-      <fieldset class="field">
-        <legend>I'm a</legend>
-        <label class="choice"><input type="radio" name="role" value="Builder"> Builder</label>
-        <label class="choice"><input type="radio" name="role" value="Expert"> Expert</label>
-        <label class="choice"><input type="radio" name="role" value="Operator"> Operator</label>
-      </fieldset>
-      <label class="field" for="a-summit">Summit I'm most interested in <span class="hint">(optional)</span>
-        <select id="a-summit" name="summit">
-          <option value="">No preference</option>
-          <option>People Ops Summit</option>
-          <option>Early Edge Summit</option>
-          <option>Healthcare Summit</option>
-          <option>AI and Automation Summit</option>
-          <option>Open Web Summit</option>
-        </select>
-      </label>
-      <div><button class="ob-btn ob-btn-out" type="submit">Join the first build</button></div>
-      <p class="form-note">We'll send updates about OpenBuild Atlanta. No spam, ever.</p>
+      <div class="form-row">
+        <label class="field" for="a-name">First name<input id="a-name" name="name" type="text" autocomplete="given-name" required></label>
+        <label class="field" for="a-email">Email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="field" for="a-summit"><span>Summit I'm most interested in <span class="hint">(optional)</span></span>
+          <select id="a-summit" name="summit">
+            <option value="">No preference</option>
+            <option>People Ops Summit</option>
+            <option>Early Edge Summit</option>
+            <option>Healthcare Summit</option>
+            <option>AI and Automation Summit</option>
+            <option>Open Web Summit</option>
+          </select>
+        </label>
+        <button class="ob-btn ob-btn-out" type="submit">Join the first build</button>
+      </div>
+      <div class="form-meta">
+        <fieldset class="choice-row">
+          <legend>I'm a</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="role" value="Builder"> Builder</label>
+            <label class="choice"><input type="radio" name="role" value="Expert"> Expert</label>
+            <label class="choice"><input type="radio" name="role" value="Operator"> Operator</label>
+          </div>
+        </fieldset>
+        <p class="form-note">We'll send updates about OpenBuild Atlanta. No spam, ever.</p>
+      </div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="ob-wrap split rule-top" aria-labelledby="faq-h" style="align-items: flex-start; padding-top: var(--ob-section-pad); gap: 32px 64px">
-    <h2 id="faq-h" class="t-display" style="flex: 1 1 280px">Questions</h2>
-    <div class="faq-list" style="flex: 2 1 520px">
-      <details open>
-        <summary>Is OpenBuild a conference?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
-        <p>Yes. OpenBuild includes a full conference: five summits plus hands-on workshops and trainings on Days 1 and 2. Day 3 is the build day.</p>
-      </details>
-      <details>
-        <summary>Do I need to know how to code?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
-        <p>No. If you can describe it, you can build it. Start with the beginner workshop on Day 1.</p>
-      </details>
-      <details>
-        <summary>Do I have to pick one summit?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
-        <p>No. Your pass gets you into every summit.</p>
-      </details>
-      <details>
-        <summary>Can I bring my own team?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
-        <p>No, and that's the point. OpenBuild mixes every team. You'll meet yours on the afternoon of Day 2, before the build starts.</p>
-      </details>
-      <details>
-        <summary>What do winners get?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
-        <p>Winning teams take home contest prize money. There are no equity or VC deals attached.</p>
-      </details>
+  <section id="faq" class="band-raised rule-top" aria-labelledby="faq-h">
+    <div class="ob-wrap ob-section split" style="align-items: flex-start; gap: 32px 64px">
+      <h2 id="faq-h" class="t-display" style="flex: 1 1 280px">Questions</h2>
+      <div class="faq-list" style="flex: 2 1 520px">
+        <details open>
+          <summary>Is OpenBuild a conference?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>Yes. OpenBuild includes a full conference: five summits plus hands-on workshops and trainings on Days 1 and 2. Day 3 is the build day.</p>
+        </details>
+        <details>
+          <summary>Do I need to know how to code?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>No. If you can describe it, you can build it. Start with the beginner workshop on Day 1.</p>
+        </details>
+        <details>
+          <summary>Do I have to pick one summit?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>No. Your pass gets you into every summit.</p>
+        </details>
+        <details>
+          <summary>Can I bring my own team?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>No, and that's the point. OpenBuild mixes every team. You'll meet yours on the afternoon of Day 2, before the build starts.</p>
+        </details>
+        <details>
+          <summary>What do winners get?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>Winning teams take home contest prize money. There are no equity or VC deals attached.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <!-- FOUNDING PARTNERS: option B, your block in the build -->
-  <section id="partners" class="band-200 rule-top rule-bottom" aria-labelledby="partners-h" style="margin-top: var(--ob-section-pad)">
+  <section id="partners" class="band-200 rule-top rule-bottom" aria-labelledby="partners-h">
     <div class="ob-wrap ob-section split" style="gap: 56px 80px">
       <div class="stack gap-5" style="flex: 1 1 520px">
         <p class="t-time t-spark">Partners · Atlanta 2027 · San Diego 2028</p>
