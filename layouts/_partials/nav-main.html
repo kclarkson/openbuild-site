@@ -23,7 +23,7 @@
             {{ partial "nav-link.html" (dict "page" $page "item" .) }}
 {{- end }}
             {{ with site.Params.cta -}}
-            <a class="ob-btn {{ if $.onNavy }}ob-btn-inv{{ else }}ob-btn-out{{ end }}" href="{{ partial "nav-url.html" (dict "page" $page "url" .url) }}">{{ .label }}</a>
+            <a class="ob-btn {{ if $.onNavy }}ob-btn-inv{{ else }}ob-btn-out{{ end }}" href="{{ partial "nav-url.html" (dict "page" $page "url" .url) }}"{{ if eq .url $page.RelPermalink }} aria-current="page"{{ end }}>{{ .label }}</a>
             {{- end }}
           </nav>
         </div>

@@ -46,6 +46,18 @@ schema = "home"                  # optional: renders _partials/schema/<name>.htm
 +++
 ```
 
+## Buttons
+
+When two buttons sit together, the first is solid and the second is an outline button of the same size (add `ob-btn-lg` to both for large).
+
+| Class | Look | Use |
+|---|---|---|
+| `ob-btn-go` | Solid green | The main action, such as "Save your spot" |
+| `ob-btn-navy` | Solid navy | A first button where green is already used nearby |
+| `ob-btn-out` | Navy outline, solid navy on hover | The default second button on light backgrounds |
+| `ob-btn-orange` | Burnt-orange outline, solid burnt orange on hover | An alternative second button (not used yet) |
+| `ob-btn-inv` | White outline, solid white on hover | The second button on navy backgrounds, like the home hero |
+
 ## Shortcodes
 
 Use these in page bodies.

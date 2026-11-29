@@ -90,7 +90,7 @@ a:hover { color: var(--ob-spark-hover); }
 .t-lead { font-size: var(--ob-fs-lead); line-height: var(--ob-lh-lead); font-weight: 400; }
 .t-eyebrow { font-family: var(--ob-font-mono); font-size: var(--ob-fs-eyebrow); line-height: var(--ob-lh-eyebrow); font-weight: 500; }
 .t-mono { font-family: var(--ob-font-mono); font-size: var(--ob-fs-mono); line-height: var(--ob-lh-mono); }
-.t-time { font-family: var(--ob-font-mono); font-size: 15px; line-height: 22px; font-weight: 500; }
+.t-time { font-family: var(--ob-font-mono); font-size: var(--ob-fs-eyebrow); line-height: var(--ob-lh-eyebrow); font-weight: 500; }
 .t-loud { font-stretch: 62%; font-weight: 900; text-transform: uppercase; letter-spacing: 0; }
 .t-muted { color: var(--ob-ink-muted); }
 .t-spark { color: var(--ob-spark); }
@@ -114,6 +114,9 @@ a:hover { color: var(--ob-spark-hover); }
 .ob-btn-out:hover { background: var(--ob-ink); color: var(--ob-ink-inverse); }
 .ob-btn-inv { background: transparent; color: #fff; border-color: #fff; }
 .ob-btn-inv:hover { background: #fff; color: var(--ob-ink); }
+/* Burnt-orange outline: an alternative second button. Not used yet; the navy .ob-btn-out is the default. */
+.ob-btn-orange { background: transparent; color: var(--ob-builder-text); border-color: var(--ob-builder-text); }
+.ob-btn-orange:hover { background: var(--ob-builder-text); color: #fff; }
 .ob-btn-navy { background: var(--ob-surface-inverse); color: #fff; }
 .ob-btn-navy:hover { background: #00243d; color: #fff; }
 .ob-tlink {
@@ -138,8 +141,12 @@ a:hover { color: var(--ob-spark-hover); }
 .brand:hover { color: var(--ob-ink); }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
 .navlink {
-  color: var(--ob-ink); text-decoration: none; font-weight: 500; font-size: 15px;
+  color: var(--ob-ink); text-decoration: none; font-weight: 600; font-size: 18px;
   min-height: 44px; display: inline-flex; align-items: center;
+}
+/* Just above the mobile-menu breakpoint, tighten the main nav so it stays on one line. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-menu .site-nav { column-gap: 20px; }
 }
 .navlink:hover { color: var(--ob-spark); }
 .navlink[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
@@ -156,31 +163,33 @@ a:hover { color: var(--ob-spark-hover); }
 }
 .site-header--on-navy .menu-toggle { color: #fff; }
 @media (max-width: 991.98px) {
+  /* Navy bar on top, cream panel below with navy links. */
   .site-menu {
     --bs-offcanvas-width: 100vw;
-    --bs-offcanvas-bg: var(--ob-surface-inverse);
-    --bs-offcanvas-color: var(--ob-ink-inverse);
+    --bs-offcanvas-bg: var(--ob-surface-100);
+    --bs-offcanvas-color: var(--ob-ink);
     --bs-offcanvas-transition: transform .25s ease-out;
   }
   .site-menu .offcanvas-header {
     min-height: 72px; box-sizing: border-box; padding: 14px var(--ob-gutter); justify-content: space-between;
-    border-bottom: 1px solid rgba(251, 249, 244, .2);
+    background: var(--ob-surface-inverse);
   }
   .site-menu .brand, .site-menu .menu-close { color: #fff; }
+  .site-menu .offcanvas-header :focus-visible { outline-color: var(--ob-focus-on-navy); }
   .site-menu .offcanvas-body { padding: var(--ob-space-6) var(--ob-gutter) var(--ob-space-8); }
   .site-menu .site-nav { flex-direction: column; align-items: stretch; gap: 0; }
+  /* Embossed separators: a dark line with a white highlight under it. */
   .site-menu .navlink {
-    color: #fff; font-size: var(--ob-fs-h1); line-height: var(--ob-lh-h1); font-weight: 800; letter-spacing: -.02em;
-    min-height: 64px; border-bottom: 1px solid rgba(251, 249, 244, .2);
+    color: var(--ob-ink); font-size: var(--ob-fs-h1); line-height: var(--ob-lh-h1); font-weight: 800; letter-spacing: -.02em;
+    min-height: 64px; border-bottom: 1px solid rgba(0, 49, 83, .22); box-shadow: 0 1px 0 #fff;
   }
-  .site-menu .navlink:hover { color: var(--ob-spark-on-navy); }
-  .site-menu .navlink[aria-current="page"] { color: var(--ob-spark-on-navy); text-decoration: none; }
+  .site-menu .navlink:hover { color: var(--ob-spark); text-decoration: none; }
+  .site-menu .navlink[aria-current="page"] { color: var(--ob-spark); text-decoration: none; }
   .site-menu .ob-btn {
     margin-top: var(--ob-space-6); min-height: 56px; font-size: 18px;
-    background: transparent; color: #fff; border-color: #fff;
+    background: var(--ob-surface-inverse); color: #fff; border-color: var(--ob-surface-inverse);
   }
-  .site-menu .ob-btn:hover { background: #fff; color: var(--ob-ink); }
-  .site-menu :focus-visible { outline-color: var(--ob-focus-on-navy); }
+  .site-menu .ob-btn:hover { background: #00243d; border-color: #00243d; color: #fff; }
   /* The home hero is its own stacking context; lift it while the menu is open. */
   .hero-city:has(.site-menu:is(.show, .showing, .hiding)) { z-index: 1050; }
 }

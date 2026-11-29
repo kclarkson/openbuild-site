@@ -21,10 +21,11 @@ min = "0.170.1"
 ogImage = "img/og-image.jpg"
 tagline = "A conference and build event · Atlanta · Fall 2027"
 
-# The button at the end of the main nav.
+# The button at the end of the main nav. When the call for proposals closes,
+# change this to label = "Register now" and point url at registration.
 [params.cta]
-label = "Save your spot"
-url = "/#passes"
+label = "Call for proposals"
+url = "/speak/"
 
 # Links that start with "/#" point at sections of the home page.
 # On the home page they render as plain "#..." anchors.
@@ -45,10 +46,6 @@ weight = 30
 name = "Partners"
 pageRef = "/partners"
 weight = 40
-[[menus.main]]
-name = "Call for proposals"
-pageRef = "/speak"
-weight = 50
 [[menus.main]]
 name = "FAQ"
 url = "/#faq"
