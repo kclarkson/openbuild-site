@@ -48,15 +48,15 @@ schema = "home"                  # optional: renders _partials/schema/<name>.htm
 
 ## Buttons
 
-When two buttons sit together, the first is solid and the second is an outline button of the same size (add `ob-btn-lg` to both for large).
+In page sections, a pair of buttons is a navy outline first and a burnt-orange outline second, both turning solid on hover and the same size (add `ob-btn-lg` to both for large). The home hero is the exception: solid green first, white outline second. On a navy band, use `ob-btn-inv` instead of a navy outline.
 
 | Class | Look | Use |
 |---|---|---|
-| `ob-btn-go` | Solid green | The main action, such as "Save your spot" |
-| `ob-btn-navy` | Solid navy | A first button where green is already used nearby |
-| `ob-btn-out` | Navy outline, solid navy on hover | The default second button on light backgrounds |
-| `ob-btn-orange` | Burnt-orange outline, solid burnt orange on hover | An alternative second button (not used yet) |
-| `ob-btn-inv` | White outline, solid white on hover | The second button on navy backgrounds, like the home hero |
+| `ob-btn-out` | Navy outline, solid navy on hover | First button in a page section; also a lone section button |
+| `ob-btn-orange` | Burnt-orange outline, solid burnt orange on hover | Second button in a page section |
+| `ob-btn-go` | Solid green | The home hero's main button and the ticket's "Get your pass" |
+| `ob-btn-inv` | White outline, solid white on hover | Buttons on navy, like the hero's second button |
+| `ob-btn-navy` | Solid navy | Available; the mobile menu button uses this look |
 
 ## Shortcodes
 
