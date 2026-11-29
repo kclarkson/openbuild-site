@@ -1,0 +1,31 @@
+{{- /*
+  The brand and main nav. Takes (dict "page" . "onNavy" bool).
+  Below 992px the links move into a full-screen Bootstrap offcanvas (.offcanvas-lg).
+*/ -}}
+{{- $page := .page -}}
+<div class="ob-wrap bar">
+      <a class="brand" href="/">{{ site.Title }}</a>
+      <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#site-menu" aria-controls="site-menu">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <div class="offcanvas-lg offcanvas-end site-menu" tabindex="-1" id="site-menu" aria-labelledby="site-menu-title">
+        <div class="offcanvas-header">
+          <p class="brand" id="site-menu-title">{{ site.Title }}</p>
+          <button class="menu-close" type="button" data-bs-dismiss="offcanvas" data-bs-target="#site-menu">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            Close
+          </button>
+        </div>
+        <div class="offcanvas-body">
+          <nav class="site-nav" aria-label="Main">
+{{- range site.Menus.main }}
+            {{ partial "nav-link.html" (dict "page" $page "item" .) }}
+{{- end }}
+            {{ with site.Params.cta -}}
+            <a class="ob-btn {{ if $.onNavy }}ob-btn-inv{{ else }}ob-btn-out{{ end }}" href="{{ partial "nav-url.html" (dict "page" $page "url" .url) }}">{{ .label }}</a>
+            {{- end }}
+          </nav>
+        </div>
+      </div>
+    </div>

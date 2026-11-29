@@ -1,0 +1,28 @@
+{{ define "header" }}
+{{- /* HERO: Atlanta photo under a navy gradient. This page's one navy hero. */}}
+{{- with .Params.hero }}
+{{- $bg := partial "hero-bg.html" .image }}
+<header class="hero-city on-navy" style="--hero-img: url({{ $bg.large }}); --hero-img-sm: url({{ $bg.small }})">
+  <p class="city" aria-hidden="true">{{ .city }}</p>
+  <div class="site-header site-header--on-navy">
+    {{ partial "nav-main.html" (dict "page" $ "onNavy" true) }}
+  </div>
+  <div class="ob-wrap hero-body">
+    <div class="hero-copy stack gap-4">
+      <p class="t-eyebrow">{{ .eyebrow }}</p>
+      <h1>{{ .heading }}</h1>
+      <p class="t-lead">{{ .lead }}</p>
+      <div class="actions" style="padding-top: 12px">
+        <a class="ob-btn ob-btn-go ob-btn-lg" href="{{ .primary.url }}">{{ .primary.label }}</a>
+        <a class="ob-tlink" href="{{ .secondary.url }}">{{ .secondary.label }}</a>
+      </div>
+    </div>
+  </div>
+</header>
+{{- end }}
+{{ end }}
+
+{{ define "main" }}
+<main id="main">
+{{ .Content }}</main>
+{{ end }}

@@ -1,1 +1,70 @@
 # openbuild-site
+
+The theopenbuild.com site. Hugo builds the HTML, and a Cloudflare Worker serves it with the form handler in `src/index.js`.
+
+## Setup
+
+- Hugo v0.170.1 or later (`brew install hugo`). The build fails on anything older.
+- Node, then run `npm install` to get Wrangler
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Builds with Hugo and runs the Worker locally. Rebuilds when `assets/`, `content/`, `layouts/`, `static/` or `hugo.toml` change. |
+| `hugo server` | Fast template preview with live reload. The forms don't work here because `/api/forms` needs the Worker. |
+| `npm run build` | Production build into `public/` |
+| `npm run deploy` | Builds, then deploys the Worker and assets |
+
+`wrangler.jsonc` runs the Hugo build before every `wrangler dev` and `wrangler deploy`. `public/` is build output, so don't edit it and don't commit it.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Page bodies (HTML) plus title, description and social text | `content/` (`_index.html` is the home page) |
+| Home page hero copy and background image | `[hero]` in the front matter of `content/_index.html` |
+| Main nav, footer nav, nav button, footer tagline, OG image | `hugo.toml` (`[menus]` and `[params]`) |
+| `<head>`, header, footer and nav markup | `layouts/_partials/` |
+| Shortcodes for page bodies (`img`, `cfp`) | `layouts/_shortcodes/` |
+| Page shell | `layouts/baseof.html`; `home.html`, `page.html` and `404.html` fill it in |
+| Home page JSON-LD | `layouts/_partials/schema/home.html`, turned on by `schema = "home"` |
+| CSS (`tokens.css` holds the design tokens as CSS variables) | `assets/css/`, combined, minified and fingerprinted at build |
+| Photos | `assets/img/`, resized to WebP at build |
+| JS, favicon, OG image, robots.txt | `static/` (served as-is) |
+
+## Page front matter
+
+```toml
++++
+title = "Shown in <title>"
+description = "Meta description"
+ogTitle = "Optional; defaults to title"
+ogDescription = "Optional; defaults to description"
+footerTagline = "Optional; overrides params.tagline"
+schema = "home"                  # optional: renders _partials/schema/<name>.html
++++
+```
+
+## Shortcodes
+
+Use these in page bodies.
+
+```
+{{< img src="img/day1-workshop.jpg" alt="..." class="..." sizes="(min-width: 992px) 380px, 100vw" loading="lazy" >}}
+```
+Outputs a WebP `<img>` with a `srcset` at 480, 800, 1200 and 1600px (never wider than the original), plus width and height. Put the photo in `assets/img/`. Set `sizes` to how wide the image is shown, and use `loading="lazy"` for anything below the first screen.
+
+```
+{{< cfp >}}
+```
+The call for proposals band. All params are optional: `eyebrow`, `heading`, `lead`, `label` (button text), `url` (defaults to `/speak/`).
+
+## Notes
+
+- Nav links that start with `/#` point at sections of the home page. On the home page itself they render as `#section`.
+- `aria-current="page"` is set on the link to the current page, in both the main and footer navs.
+- Below 992px the main nav moves into a full-screen Bootstrap offcanvas menu (`.offcanvas-lg`). `site.js` closes the menu before it scrolls to a section on the same page.
+- Bootstrap's JS (5.3.8, from jsDelivr) and `/js/site.js` load on every page.
+- The Worker in `src/index.js` caches the fingerprinted CSS and the resized images for a year.
+- Hugo builds `sitemap.xml`. Pages are picked up automatically.

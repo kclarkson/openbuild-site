@@ -1,87 +1,24 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenBuild: Conference and Vibe Coding Build Event, Atlanta 2027</title>
-  <meta name="description" content="Build relationships that solve the world's toughest challenges. A three-day conference with five summits and a vibe coding build day. Atlanta, fall 2027.">
-  <link rel="canonical" href="https://theopenbuild.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OpenBuild">
-  <meta property="og:url" content="https://theopenbuild.com/">
-  <meta property="og:title" content="Build relationships that solve the world's toughest challenges.">
-  <meta property="og:description" content="Three days, five summits, one build. OpenBuild mixes builders, experts, and operators into teams that build real fixes. First edition: Atlanta, fall 2027.">
-  <meta property="og:image" content="https://theopenbuild.com/img/og-image.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="preload" as="image" href="/img/atlanta-skyline.jpg">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Event",
-        "name": "OpenBuild Atlanta 2027",
-        "description": "A three-day conference and vibe coding build event with five summits, hands-on workshops and trainings, and a build day where mixed teams of builders, experts, and operators build real fixes to tough challenges.",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": { "@type": "Place", "name": "Atlanta, Georgia", "address": { "@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US" } },
-        "organizer": { "@type": "Organization", "name": "OpenBuild", "url": "https://theopenbuild.com/" },
-        "url": "https://theopenbuild.com/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Is OpenBuild a conference?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenBuild includes a full conference: five summits plus hands-on workshops and trainings on Days 1 and 2. Day 3 is the build day." } },
-          { "@type": "Question", "name": "Do I need to know how to code?", "acceptedAnswer": { "@type": "Answer", "text": "No. If you can describe it, you can build it. Start with the beginner workshop on Day 1." } },
-          { "@type": "Question", "name": "Do I have to pick one summit?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your pass gets you into every summit." } },
-          { "@type": "Question", "name": "Can I bring my own team?", "acceptedAnswer": { "@type": "Answer", "text": "No, and that's the point. OpenBuild mixes every team. You'll meet yours on the afternoon of Day 2, before the build starts." } },
-          { "@type": "Question", "name": "What do winners get?", "acceptedAnswer": { "@type": "Answer", "text": "Winning teams take home contest prize money. There are no equity or VC deals attached." } }
-        ]
-      }
-    ]
-  }
-  </script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
++++
+title = "OpenBuild: Conference and Vibe Coding Build Event, Atlanta 2027"
+description = "Build relationships that solve the world's toughest challenges. A three-day conference with five summits and a vibe coding build day. Atlanta, fall 2027."
+ogTitle = "Build relationships that solve the world's toughest challenges."
+ogDescription = "Three days, five summits, one build. OpenBuild mixes builders, experts, and operators into teams that build real fixes. First edition: Atlanta, fall 2027."
+schema = "home"
 
-<!-- HERO: Atlanta photo under a navy gradient. This page's one navy hero. -->
-<header class="hero-city on-navy">
-  <p class="city" aria-hidden="true">ATLANTA</p>
-  <div class="site-header site-header--on-navy">
-    <div class="ob-wrap bar">
-      <a class="brand" href="/">OpenBuild</a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="navlink" href="#program">Program</a>
-        <a class="navlink" href="/summits/">Summits</a>
-        <a class="navlink" href="/build-day/">Build day</a>
-        <a class="navlink" href="/partners/">Partners</a>
-        <a class="navlink" href="#faq">FAQ</a>
-        <a class="ob-btn ob-btn-inv" href="#passes">Save your spot</a>
-      </nav>
-    </div>
-  </div>
-  <div class="ob-wrap hero-body">
-    <div class="hero-copy stack gap-4">
-      <p class="t-eyebrow">A conference and build event · Atlanta · Fall 2027</p>
-      <h1>Build relationships that solve the world's toughest challenges.</h1>
-      <p class="t-lead">Three days to build skills, knowledge, and real solutions with builders, experts, and operators.</p>
-      <div class="actions" style="padding-top: 12px">
-        <a class="ob-btn ob-btn-go ob-btn-lg" href="#passes">Save your spot</a>
-        <a class="ob-tlink" href="/partners/">Become a founding partner</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main id="main">
+# Navy hero at the top of the home page (layouts/home.html).
+[hero]
+image = "img/atlanta-skyline.jpg"
+city = "ATLANTA"
+eyebrow = "A conference and build event · Atlanta · Fall 2027"
+heading = "Build relationships that solve the world's toughest challenges."
+lead = "Three days to build skills, knowledge, and real solutions with builders, experts, and operators."
+[hero.primary]
+label = "Save your spot"
+url = "#passes"
+[hero.secondary]
+label = "Submit your session proposal"
+url = "/speak/"
++++
 
   <!-- ROLES CARD overlapping the hero, then What is OpenBuild -->
   <div class="rule-bottom" style="display: flow-root">
@@ -149,7 +86,7 @@
       <div class="auto-grid" style="--min: 300px; gap: 32px">
         <article class="day-card">
           <div class="photo">
-            <img src="/img/day1-workshop.jpg" alt="People at laptops in a bright room while a woman maps ideas on a wall of sticky notes" width="1200" height="800" loading="lazy">
+            {{< img src="img/day1-workshop.jpg" alt="People at laptops in a bright room while a woman maps ideas on a wall of sticky notes" sizes="(min-width: 992px) 380px, 100vw" loading="lazy" >}}
             <span class="tag t-loud">Day 1</span>
           </div>
           <p class="t-time t-muted pad">Build skills</p>
@@ -158,7 +95,7 @@
         </article>
         <article class="day-card">
           <div class="photo">
-            <img src="/img/day2-reception.jpg" alt="People standing and chatting in small groups at an evening reception" width="1400" height="933" loading="lazy">
+            {{< img src="img/day2-reception.jpg" alt="People standing and chatting in small groups at an evening reception" sizes="(min-width: 992px) 380px, 100vw" loading="lazy" >}}
             <span class="tag t-loud">Day 2</span>
           </div>
           <p class="t-time t-muted pad">Build knowledge</p>
@@ -167,7 +104,7 @@
         </article>
         <article class="day-card">
           <div class="photo">
-            <img src="/img/day3-high-five.jpg" alt="A man and a woman high-fiving across a work table with a laptop" width="1400" height="933" loading="lazy">
+            {{< img src="img/day3-high-five.jpg" alt="A man and a woman high-fiving across a work table with a laptop" sizes="(min-width: 992px) 380px, 100vw" loading="lazy" >}}
             <span class="tag t-loud">Day 3</span>
           </div>
           <p class="t-time t-muted pad">Build solutions</p>
@@ -242,8 +179,8 @@
   <!-- BUILD DAY teaser -->
   <section id="build-day" class="ob-wrap ob-section split" aria-labelledby="build-h">
     <div class="photo-pair" style="flex: 1.2 1 480px">
-      <img class="main" src="/img/build-team-table.jpg" alt="A team of six working around a wooden table with laptops" width="1200" height="800" loading="lazy">
-      <img class="inset" src="/img/build-team-huddle.jpg" alt="Many hands stacked together in a team huddle" width="1400" height="933" loading="lazy">
+      {{< img src="img/build-team-table.jpg" class="main" alt="A team of six working around a wooden table with laptops" sizes="(min-width: 992px) 500px, 86vw" loading="lazy" >}}
+      {{< img src="img/build-team-huddle.jpg" class="inset" alt="Many hands stacked together in a team huddle" sizes="(min-width: 992px) 250px, 42vw" loading="lazy" >}}
     </div>
     <div class="stack gap-4" style="flex: 1 1 380px">
       <p class="t-time t-spark">Day 3 · Fall 2027</p>
@@ -260,12 +197,12 @@
   <!-- PASSES: navy band -->
   <section id="passes" class="band-navy on-navy" aria-labelledby="passes-h">
     <div class="ob-wrap ob-section split" style="justify-content: space-between">
-      <div class="stack gap-6" style="flex: 1 1 560px">
+      <div class="stack gap-6 pass-days-wrap" style="flex: 1 1 560px">
         <div class="stack gap-3">
           <p class="t-eyebrow" style="color: var(--ob-spark-on-navy)">One pass. All three days.</p>
           <h2 id="passes-h" class="t-display" style="color: #fff">All passes include</h2>
         </div>
-        <ul class="list-plain auto-grid" style="--min: 180px; gap: 16px">
+        <ul class="list-plain pass-days">
           <li class="include-box">
             <p class="t-time day">Day 1</p>
             <p class="what"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 10.5l4 4 8-9"/></svg>Workshops and summits</p>
@@ -283,15 +220,23 @@
           </li>
         </ul>
       </div>
-      <div class="price-card">
-        <p class="t-eyebrow t-spark">Full pass · Atlanta 2027</p>
-        <p class="price">$299</p>
-        <p class="t-muted">Three days. Open to every skill level.</p>
-        <!-- TODO: point at the ticketing page once it exists. -->
-        <div style="padding-top: 8px"><a class="ob-btn ob-btn-go" href="#updates">Get your pass</a></div>
+      <div class="ticket">
+        <div class="ticket-main">
+          <p class="t-eyebrow t-spark">Full pass · Atlanta 2027</p>
+          <p class="price">$299</p>
+          <p class="t-muted">Three days. Open to every skill level.</p>
+        </div>
+        <div class="ticket-stub">
+          <p class="admit">Admit one</p>
+          <!-- TODO: point at the ticketing page once it exists. -->
+          <a class="ob-btn ob-btn-go" href="#updates">Get your pass</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- CALL FOR PROPOSALS -->
+  {{< cfp >}}
 
   <!-- UPDATES FORM: attendee sign-up until ticketing opens (copy doc, attendee form microcopy) -->
   <section id="updates" class="ob-wrap ob-section split" aria-labelledby="updates-h" style="align-items: flex-start">
@@ -385,24 +330,3 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="site-footer">
-  <div class="ob-wrap bar">
-    <div class="stack gap-1">
-      <a class="brand" href="/">OpenBuild</a>
-      <p class="t-mono t-muted">A conference and build event · Atlanta · Fall 2027</p>
-    </div>
-    <nav class="site-nav" aria-label="Footer">
-      <a class="navlink" href="/#program">Program</a>
-      <a class="navlink" href="/summits/">Summits</a>
-      <a class="navlink" href="/build-day/">Build day</a>
-      <a class="navlink" href="/partners/">Partners</a>
-      <a class="navlink" href="/speak/">Speak</a>
-      <a class="navlink" href="/#faq">FAQ</a>
-    </nav>
-  </div>
-</footer>
-<script src="/js/site.js" defer></script>
-</body>
-</html>

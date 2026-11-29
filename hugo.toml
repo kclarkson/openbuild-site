@@ -1,0 +1,84 @@
+baseURL = "https://theopenbuild.com/"
+locale = "en"
+title = "OpenBuild"
+
+# Only the home page, single pages, 404 and the sitemap are built.
+disableKinds = ["section", "taxonomy", "term", "rss"]
+
+# robots.txt lives in static/.
+enableRobotsTXT = false
+disableHugoGeneratorInject = true
+
+# Page bodies are written in HTML, which Hugo blocks by default.
+[security]
+allowContent = [".*"]
+
+# Fail the build on an older Hugo.
+[module.hugoVersion]
+min = "0.170.1"
+
+[params]
+ogImage = "img/og-image.jpg"
+tagline = "A conference and build event · Atlanta · Fall 2027"
+
+# The button at the end of the main nav.
+[params.cta]
+label = "Save your spot"
+url = "/#passes"
+
+# Links that start with "/#" point at sections of the home page.
+# On the home page they render as plain "#..." anchors.
+[menus]
+[[menus.main]]
+name = "Program"
+url = "/#program"
+weight = 10
+[[menus.main]]
+name = "Summits"
+pageRef = "/summits"
+weight = 20
+[[menus.main]]
+name = "Build day"
+pageRef = "/build-day"
+weight = 30
+[[menus.main]]
+name = "Partners"
+pageRef = "/partners"
+weight = 40
+[[menus.main]]
+name = "Call for proposals"
+pageRef = "/speak"
+weight = 50
+[[menus.main]]
+name = "FAQ"
+url = "/#faq"
+weight = 60
+
+[[menus.footer]]
+name = "Program"
+url = "/#program"
+weight = 10
+[[menus.footer]]
+name = "Summits"
+pageRef = "/summits"
+weight = 20
+[[menus.footer]]
+name = "Build day"
+pageRef = "/build-day"
+weight = 30
+[[menus.footer]]
+name = "Partners"
+pageRef = "/partners"
+weight = 40
+[[menus.footer]]
+name = "Call for proposals"
+pageRef = "/speak"
+weight = 50
+[[menus.footer]]
+name = "FAQ"
+url = "/#faq"
+weight = 60
+
+[sitemap]
+changeFreq = ""
+priority = -1

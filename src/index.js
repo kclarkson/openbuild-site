@@ -12,6 +12,7 @@ const FORMS = {
 };
 
 const MAX_FIELD = 5000;
+const FINGERPRINTED = /^\/(css\/site\.min\.[0-9a-f]{64}\.css|img\/[^/]+_hu_[0-9a-f]+\.webp)$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function reply(request, status, message) {
@@ -84,6 +85,15 @@ export default {
       return handleForm(request, env);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+
+    // Hugo puts a content hash in the names of the built CSS and resized images,
+    // so a changed file always gets a new URL and these can be cached for a year.
+    if (res.ok && FINGERPRINTED.test(url.pathname)) {
+      const cached = new Response(res.body, res);
+      cached.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return cached;
+    }
+    return res;
   },
 };

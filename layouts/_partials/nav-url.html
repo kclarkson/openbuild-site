@@ -1,0 +1,6 @@
+{{- /* On the home page, "/#section" links become "#section". Takes (dict "page" . "url" string). */ -}}
+{{- $url := .url -}}
+{{- if and .page.IsHome (strings.HasPrefix $url "/#") -}}
+{{- $url = strings.TrimPrefix "/" $url -}}
+{{- end -}}
+{{- return $url -}}

@@ -1,0 +1,18 @@
+{{- /*
+  A responsive WebP image from assets/.
+  Takes (dict "src" "img/name.jpg" "alt" "..." "class" "..." "sizes" "..." "loading" "lazy").
+  "sizes" defaults to 100vw. Widths larger than the original are skipped.
+*/ -}}
+{{- $img := resources.Get .src -}}
+{{- if not $img }}{{ errorf "img: %q is not in assets/" .src }}{{ end -}}
+{{- $widths := slice -}}
+{{- range slice 480 800 1200 1600 }}{{ if lt . $img.Width }}{{ $widths = $widths | append . }}{{ end }}{{ end -}}
+{{- $widths = $widths | append $img.Width -}}
+{{- $set := slice -}}
+{{- $largest := "" -}}
+{{- range $widths -}}
+{{- $r := $img.Resize (printf "%dx webp q78" .) -}}
+{{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}
+{{- $largest = $r.RelPermalink -}}
+{{- end -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $largest }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" alt="{{ .alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}"{{ with .loading }} loading="{{ . }}"{{ end }}>

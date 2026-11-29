@@ -147,9 +147,42 @@ a:hover { color: var(--ob-spark-hover); }
 .site-header--on-navy .brand,
 .site-header--on-navy .navlink { color: #fff; }
 .site-header--on-navy .navlink:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
-@media (max-width: 767.98px) {
-  .site-nav { gap: 0 18px; }
-  .site-nav .ob-btn { margin-top: 4px; }
+
+/* ---------- Mobile menu: Bootstrap .offcanvas-lg, full screen below 992px ---------- */
+.menu-toggle, .menu-close {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 2px solid currentColor; border-radius: var(--ob-radius-button); background: transparent;
+  color: var(--ob-ink); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+}
+.site-header--on-navy .menu-toggle { color: #fff; }
+@media (max-width: 991.98px) {
+  .site-menu {
+    --bs-offcanvas-width: 100vw;
+    --bs-offcanvas-bg: var(--ob-surface-inverse);
+    --bs-offcanvas-color: var(--ob-ink-inverse);
+    --bs-offcanvas-transition: transform .25s ease-out;
+  }
+  .site-menu .offcanvas-header {
+    min-height: 72px; box-sizing: border-box; padding: 14px var(--ob-gutter); justify-content: space-between;
+    border-bottom: 1px solid rgba(251, 249, 244, .2);
+  }
+  .site-menu .brand, .site-menu .menu-close { color: #fff; }
+  .site-menu .offcanvas-body { padding: var(--ob-space-6) var(--ob-gutter) var(--ob-space-8); }
+  .site-menu .site-nav { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-menu .navlink {
+    color: #fff; font-size: var(--ob-fs-h1); line-height: var(--ob-lh-h1); font-weight: 800; letter-spacing: -.02em;
+    min-height: 64px; border-bottom: 1px solid rgba(251, 249, 244, .2);
+  }
+  .site-menu .navlink:hover { color: var(--ob-spark-on-navy); }
+  .site-menu .navlink[aria-current="page"] { color: var(--ob-spark-on-navy); text-decoration: none; }
+  .site-menu .ob-btn {
+    margin-top: var(--ob-space-6); min-height: 56px; font-size: 18px;
+    background: transparent; color: #fff; border-color: #fff;
+  }
+  .site-menu .ob-btn:hover { background: #fff; color: var(--ob-ink); }
+  .site-menu :focus-visible { outline-color: var(--ob-focus-on-navy); }
+  /* The home hero is its own stacking context; lift it while the menu is open. */
+  .hero-city:has(.site-menu:is(.show, .showing, .hiding)) { z-index: 1050; }
 }
 
 /* ---------- Footer ---------- */
@@ -168,7 +201,7 @@ a:hover { color: var(--ob-spark-hover); }
   background-image:
     linear-gradient(180deg, rgba(0, 49, 83, .72) 0, rgba(0, 49, 83, 0) 170px),
     linear-gradient(90deg, #003153 0%, #003153 calc(100% - 860px), rgba(0, 49, 83, .55) calc(100% - 640px), rgba(0, 49, 83, .2) calc(100% - 420px), rgba(0, 49, 83, .15) 100%),
-    url("/img/atlanta-skyline.jpg");
+    var(--hero-img);
   background-repeat: no-repeat;
   background-size: auto 105%;
   background-position: right 60%;
@@ -185,7 +218,7 @@ a:hover { color: var(--ob-spark-hover); }
 .hero-city .t-lead { max-width: 620px; }
 @media (max-width: 991.98px) {
   .hero-city { background-size: cover; background-position: 70% center;
-    background-image: linear-gradient(90deg, rgba(0, 49, 83, .94) 0%, rgba(0, 49, 83, .8) 60%, rgba(0, 49, 83, .55) 100%), url("/img/atlanta-skyline.jpg"); }
+    background-image: linear-gradient(90deg, rgba(0, 49, 83, .94) 0%, rgba(0, 49, 83, .8) 60%, rgba(0, 49, 83, .55) 100%), var(--hero-img-sm); }
   .hero-city h1 { font-size: 52px; line-height: 56px; }
   .hero-city .city { display: none; }
 }
@@ -311,6 +344,11 @@ a:hover { color: var(--ob-spark-hover); }
 }
 
 /* ---------- Passes ---------- */
+/* The three day cards: one row of three when there's room beside the ticket, otherwise
+   stacked full width, so there's never a lone card on a second row. */
+.pass-days-wrap { container-type: inline-size; }
+.pass-days { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@container (min-width: 680px) { .pass-days { grid-template-columns: repeat(3, 1fr); } }
 .include-box {
   border: 1.5px solid rgba(251, 249, 244, .35); border-radius: var(--ob-radius-lg);
   padding: 20px 22px; display: flex; flex-direction: column; gap: 6px;
@@ -318,11 +356,51 @@ a:hover { color: var(--ob-spark-hover); }
 .include-box .day { color: var(--ob-spark-on-navy); }
 .include-box .what { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 20px; line-height: 26px; color: #fff; }
 .include-box .more { color: var(--ob-ink-inverse-muted); font-size: 15px; line-height: 22px; }
-.price-card {
-  flex: 0 1 380px; min-width: 280px; background: var(--ob-surface-raised); color: var(--ob-ink);
-  border-radius: var(--ob-radius-xl); padding: 36px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box;
-}
 .price { font-size: 72px; line-height: 72px; font-weight: 800; letter-spacing: -.03em; }
+
+/* ---------- Ticket: the pass price, shaped like an admission ticket ---------- */
+/* A vertical ticket: details on top, the stub below a dotted tear line.
+   The notches are circles filled with the band colour behind the ticket (--ticket-behind),
+   centred on the tear line and clipped by the ticket's overflow. */
+.ticket {
+  --ticket-line: var(--ob-builder);
+  --ticket-behind: var(--ob-surface-inverse);
+  --notch: 32px;
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  flex: 0 1 380px; min-width: 280px; box-sizing: border-box;
+  background: var(--ob-surface-raised); color: var(--ob-ink); border-radius: var(--ob-radius-xl);
+}
+.ticket::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 3px dotted var(--ticket-line); border-radius: inherit;
+}
+.ticket-main { padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 16px; }
+.ticket-stub {
+  position: relative; padding: 28px 36px 36px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  border-top: 3px dotted var(--ticket-line);
+}
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; top: calc(var(--notch) / -2 - 1.5px);
+  width: var(--notch); height: var(--notch); box-sizing: border-box;
+  border-radius: 50%; background: var(--ticket-behind); border: 3px dotted var(--ticket-line);
+}
+.ticket-stub::before { left: calc(var(--notch) / -2); }
+.ticket-stub::after { right: calc(var(--notch) / -2); }
+.ticket-stub .admit { font-family: var(--ob-font-mono); font-size: var(--ob-fs-mono); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 575.98px) {
+  .ticket { min-width: 0; }
+  .ticket-main { padding: 28px 24px 24px; }
+  .ticket-stub { padding: 24px; }
+  .price { font-size: 60px; line-height: 60px; }
+}
+
+/* ---------- Call for proposals band ---------- */
+.cfp-band .cfp-types { display: grid; gap: var(--ob-space-4); }
+.cfp-band .cfp-type {
+  background: var(--ob-surface-raised); border: 1px solid var(--ob-line); border-radius: var(--ob-radius-lg);
+  padding: 20px 24px; display: flex; flex-direction: column; gap: 4px;
+}
 
 /* ---------- FAQ ---------- */
 .faq-list { border-top: 2px solid var(--ob-ink); }

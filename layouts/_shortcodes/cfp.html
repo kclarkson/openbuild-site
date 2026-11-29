@@ -1,0 +1,22 @@
+{{- /*
+  Call for proposals band. Every param is optional:
+  {{< cfp eyebrow="..." heading="..." lead="..." url="/speak/" label="..." >}}
+*/ -}}
+{{- $url := .Get "url" | default "/speak/" -}}
+<section id="call-for-proposals" class="cfp-band band-200 rule-bottom" aria-labelledby="cfp-h">
+    <div class="ob-wrap ob-section split">
+      <div class="stack gap-4" style="flex: 1.3 1 480px">
+        <p class="t-eyebrow t-spark">{{ .Get "eyebrow" | default "Call for proposals · Atlanta 2027" }}</p>
+        <h2 id="cfp-h" class="t-display">{{ .Get "heading" | default "What will you help people build?" }}</h2>
+        <p class="t-lead t-muted measure-wide">{{ .Get "lead" | default "Share what's working in your work. Lead a session or a hands-on workshop at one of five summits. You don't need to be technical, and first-time speakers are welcome." }}</p>
+        <div class="actions" style="padding-top: 8px">
+          <a class="ob-btn ob-btn-navy ob-btn-lg" href="{{ $url }}">{{ .Get "label" | default "Submit your session proposal" }}</a>
+          <a class="ob-tlink" href="{{ $url }}#themes">See the five themes</a>
+        </div>
+      </div>
+      <ul class="list-plain cfp-types" style="flex: 1 1 320px">
+        <li class="cfp-type"><p class="t-eyebrow t-spark">Days 1 and 2</p><h3 class="t-h3">Session</h3><p class="t-muted">A talk, a case study, or a live demo.</p></li>
+        <li class="cfp-type"><p class="t-eyebrow t-spark">Day 1</p><h3 class="t-h3">Workshop</h3><p class="t-muted">Hands-on, half-day or full-day. People leave having done the thing.</p></li>
+      </ul>
+    </div>
+  </section>

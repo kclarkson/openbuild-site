@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{ block "header" . }}{{ partial "header.html" . }}{{ end }}
+
+{{ block "main" . }}{{ end }}
+
+{{ partial "footer.html" . }}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" defer></script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

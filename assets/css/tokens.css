@@ -62,9 +62,9 @@
   --ob-fs-h1: 36px;          --ob-lh-h1: 42px;
   --ob-fs-h2: 28px;          --ob-lh-h2: 34px;
   --ob-fs-h3: 22px;          --ob-lh-h3: 28px;
-  --ob-fs-lead: 19px;        --ob-lh-lead: 30px;
-  --ob-fs-body: 16px;        --ob-lh-body: 26px;
-  --ob-fs-eyebrow: 14px;     --ob-lh-eyebrow: 20px;
+  --ob-fs-lead: 20px;        --ob-lh-lead: 32px;
+  --ob-fs-body: 20px;        --ob-lh-body: 32px;
+  --ob-fs-eyebrow: 20px;     --ob-lh-eyebrow: 28px;
   --ob-fs-mono: 13px;        --ob-lh-mono: 18px;
 
   /* Spacing */

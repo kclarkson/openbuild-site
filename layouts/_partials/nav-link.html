@@ -1,0 +1,3 @@
+{{- /* One nav link. Takes (dict "page" . "item" menuEntry). */ -}}
+{{- $current := and .item.Page (eq .item.Page .page) -}}
+<a class="navlink" href="{{ partial "nav-url.html" (dict "page" .page "url" .item.URL) }}"{{ if $current }} aria-current="page"{{ end }}>{{ .item.Name }}</a>

@@ -50,3 +50,27 @@
     });
   });
 })();
+
+// Mobile menu: a link to a section of this page closes the menu first, then scrolls.
+// Bootstrap returns focus to the Menu button on close, which would jump back to the top.
+(function () {
+  var menu = document.getElementById("site-menu");
+  if (!menu || !window.bootstrap) return;
+
+  menu.addEventListener("click", function (event) {
+    var link = event.target.closest("a[href*='#']");
+    var offcanvas = bootstrap.Offcanvas.getInstance(menu);
+    if (!link || !offcanvas || !menu.classList.contains("show")) return;
+    if (link.pathname !== location.pathname) return;
+
+    var target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    menu.addEventListener("hidden.bs.offcanvas", function () {
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      target.scrollIntoView();
+    }, { once: true });
+    offcanvas.hide();
+  });
+})();

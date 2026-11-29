@@ -2,3 +2,8 @@
 node_modules/
 .wrangler/
 .dev.vars*
+
+# Hugo build output
+public/
+resources/
+.hugo_build.lock

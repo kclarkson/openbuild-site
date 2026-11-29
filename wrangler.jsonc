@@ -3,6 +3,11 @@
   "name": "openbuild-site",
   "main": "src/index.js",
   "compatibility_date": "2026-11-29",
+  // Hugo builds the site into ./public before every `wrangler dev` and `wrangler deploy`.
+  "build": {
+    "command": "hugo --gc --minify --cleanDestinationDir",
+    "watch_dir": ["assets", "content", "layouts", "static", "hugo.toml"]
+  },
   // Static site served from ./public. The Worker runs first so it can
   // redirect www.theopenbuild.com to theopenbuild.com.
   "assets": {

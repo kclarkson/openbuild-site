@@ -1,0 +1,7 @@
+{{- /* Hero background sizes for an assets/ image path. The CSS swaps to "small" below 992px. */ -}}
+{{- $img := resources.Get . -}}
+{{- if not $img }}{{ errorf "hero-bg: %q is not in assets/" . }}{{ end -}}
+{{- return (dict
+  "large" ($img.Resize "1400x webp q75").RelPermalink
+  "small" ($img.Resize "1000x webp q70").RelPermalink
+) -}}
