@@ -3,16 +3,406 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Open Build</title>
-  <meta name="description" content="The Open Build">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/css/styles.css" rel="stylesheet">
+  <title>OpenBuild: Conference and Vibe Coding Build Event, Atlanta 2027</title>
+  <meta name="description" content="Build relationships that solve the world's toughest challenges. A three-day conference with five summits and a vibe coding build day. Atlanta, fall 2027.">
+  <link rel="canonical" href="https://theopenbuild.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenBuild">
+  <meta property="og:url" content="https://theopenbuild.com/">
+  <meta property="og:title" content="Build relationships that solve the world's toughest challenges.">
+  <meta property="og:description" content="Three days, five summits, one build. OpenBuild mixes builders, experts, and operators into teams that build real fixes. First edition: Atlanta, fall 2027.">
+  <meta property="og:image" content="https://theopenbuild.com/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preload" as="image" href="/img/atlanta-skyline.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Event",
+        "name": "OpenBuild Atlanta 2027",
+        "description": "A three-day conference and vibe coding build event with five summits, hands-on workshops and trainings, and a build day where mixed teams of builders, experts, and operators build real fixes to tough challenges.",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": { "@type": "Place", "name": "Atlanta, Georgia", "address": { "@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US" } },
+        "organizer": { "@type": "Organization", "name": "OpenBuild", "url": "https://theopenbuild.com/" },
+        "url": "https://theopenbuild.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is OpenBuild a conference?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenBuild includes a full conference: five summits plus hands-on workshops and trainings on Days 1 and 2. Day 3 is the build day." } },
+          { "@type": "Question", "name": "Do I need to know how to code?", "acceptedAnswer": { "@type": "Answer", "text": "No. If you can describe it, you can build it. Start with the beginner workshop on Day 1." } },
+          { "@type": "Question", "name": "Do I have to pick one summit?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your pass gets you into every summit." } },
+          { "@type": "Question", "name": "Can I bring my own team?", "acceptedAnswer": { "@type": "Answer", "text": "No, and that's the point. OpenBuild mixes every team. You'll meet yours on the afternoon of Day 2, before the build starts." } },
+          { "@type": "Question", "name": "What do winners get?", "acceptedAnswer": { "@type": "Answer", "text": "Winning teams take home contest prize money. There are no equity or VC deals attached." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <main class="container py-5">
-    <h1 class="display-4">The Open Build</h1>
-    <p class="lead">Coming soon.</p>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HERO: Atlanta photo under a navy gradient. This page's one navy hero. -->
+<header class="hero-city on-navy">
+  <p class="city" aria-hidden="true">ATLANTA</p>
+  <div class="site-header site-header--on-navy">
+    <div class="ob-wrap bar">
+      <a class="brand" href="/">OpenBuild</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="navlink" href="#program">Program</a>
+        <a class="navlink" href="/summits/">Summits</a>
+        <a class="navlink" href="/build-day/">Build day</a>
+        <a class="navlink" href="/partners/">Partners</a>
+        <a class="navlink" href="#faq">FAQ</a>
+        <a class="ob-btn ob-btn-inv" href="#passes">Save your spot</a>
+      </nav>
+    </div>
+  </div>
+  <div class="ob-wrap hero-body">
+    <div class="hero-copy stack gap-4">
+      <p class="t-eyebrow">A conference and build event · Atlanta · Fall 2027</p>
+      <h1>Build relationships that solve the world's toughest challenges.</h1>
+      <p class="t-lead">Three days to build skills, knowledge, and real solutions with builders, experts, and operators.</p>
+      <div class="actions" style="padding-top: 12px">
+        <a class="ob-btn ob-btn-go ob-btn-lg" href="#passes">Save your spot</a>
+        <a class="ob-tlink" href="/partners/">Become a founding partner</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ROLES CARD overlapping the hero, then What is OpenBuild -->
+  <div class="rule-bottom" style="display: flow-root">
+    <div class="roles-float">
+      <figure class="roles-card" aria-label="Builder, Expert, and Operator: three roles on one team">
+        <p class="t-mono caption">Three roles. One team.</p>
+        <div class="pieces">
+          <div class="piece">
+            <svg aria-hidden="true" width="256" height="102" viewBox="0 0 256 102"><path d="M12 11 H30 V6 Q30 1 35 1 H55 Q60 1 60 6 V11 H78 V6 Q78 1 83 1 H103 Q108 1 108 6 V11 H239 V42.0 A14 14 0 0 1 239 70.0 V101 H12 Q1 101 1 90 V22 Q1 11 12 11 Z" fill="#fbf9f4" stroke="#d6cdb8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <div class="piece-body"><span class="bar-accent bg-builder" aria-hidden="true"></span><p class="name">Builder</p><p class="role-line">Ships the app</p></div>
+          </div>
+          <div class="piece">
+            <svg aria-hidden="true" width="256" height="102" viewBox="0 0 256 102"><path d="M1 11 H30 V6 Q30 1 35 1 H55 Q60 1 60 6 V11 H78 V6 Q78 1 83 1 H103 Q108 1 108 6 V11 H239 V42.0 A14 14 0 0 1 239 70.0 V101 H1 V70.0 A14 14 0 0 0 1 42.0 Z" fill="#fbf9f4" stroke="#d6cdb8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <div class="piece-body"><span class="bar-accent bg-expert" aria-hidden="true"></span><p class="name">Expert</p><p class="role-line">Brings the challenge</p></div>
+          </div>
+          <div class="piece">
+            <svg aria-hidden="true" width="256" height="102" viewBox="0 0 256 102"><path d="M1 11 H30 V6 Q30 1 35 1 H55 Q60 1 60 6 V11 H78 V6 Q78 1 83 1 H103 Q108 1 108 6 V11 H228 Q239 11 239 22 V90 Q239 101 228 101 H1 V70.0 A14 14 0 0 0 1 42.0 Z" fill="#fbf9f4" stroke="#d6cdb8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <div class="piece-body"><span class="bar-accent bg-operator" aria-hidden="true"></span><p class="name">Operator</p><p class="role-line">Makes it run and stick</p></div>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <p>If you can describe it, you can build it.</p>
+          <span class="send" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbf9f4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></span>
+        </div>
+      </figure>
+    </div>
+
+    <section class="ob-wrap ob-section split" aria-labelledby="what-h">
+      <div class="workflow-wrap" aria-hidden="true">
+        <div class="workflow">
+          <div class="tile bg-builder" style="grid-column:1;grid-row:1"></div>
+          <div class="tile ln" style="grid-column:3;grid-row:1"></div>
+          <div class="tile ln" style="grid-column:4/span 2;grid-row:1"></div>
+          <div class="tile bg-expert" style="grid-column:1;grid-row:2"></div>
+          <div class="tile band-navy" style="grid-column:2/span 2;grid-row:2"></div>
+          <div class="tile" style="grid-column:4;grid-row:2;background:var(--ob-spark)"></div>
+          <div class="tile ln-strong" style="grid-column:5;grid-row:2"></div>
+          <div class="tile bg-operator" style="grid-column:1;grid-row:3"></div>
+          <div class="tile ln" style="grid-column:3;grid-row:3"></div>
+          <div class="tile ln" style="grid-column:5;grid-row:3"></div>
+          <div class="tile ln-strong" style="grid-column:2/span 2;grid-row:4"></div>
+          <div class="tile ln" style="grid-column:4;grid-row:4"></div>
+          <!-- three inputs flow into one team -->
+          <div class="wire" style="left:72px;top:35px;width:62px;height:62px;border-top-width:2px;border-right-width:2px;border-top-right-radius:14px"></div>
+          <div class="wire" style="left:72px;top:131px;width:24px;height:0;border-top-width:2px"></div>
+          <div class="wire" style="left:72px;top:167px;width:62px;height:62px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:14px"></div>
+        </div>
+      </div>
+      <div class="stack gap-4">
+        <h2 id="what-h" class="t-display">What is OpenBuild?</h2>
+        <p class="intro-big">OpenBuild is a three-day conference and vibe coding build event where builders, experts, and operators learn together, meet, and build real fixes to the world's toughest challenges.</p>
+        <p class="t-muted measure">Every team gets at least one Builder, one Expert, and one Operator. The best ideas tend to come from people outside your usual circle.</p>
+        <dl class="facts">
+          <div class="stack gap-1"><dt>When</dt><dd>Fall 2027</dd></div>
+          <div class="stack gap-1"><dt>Where</dt><dd>Atlanta, Georgia</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROGRAM: photo-per-day cards, the only schedule treatment -->
+  <div class="band-200">
+    <section id="program" class="ob-wrap ob-section stack gap-7" aria-labelledby="program-h">
+      <h2 id="program-h" class="t-display">Three days. Three ways to build.</h2>
+      <div class="auto-grid" style="--min: 300px; gap: 32px">
+        <article class="day-card">
+          <div class="photo">
+            <img src="/img/day1-workshop.jpg" alt="People at laptops in a bright room while a woman maps ideas on a wall of sticky notes" width="1200" height="800" loading="lazy">
+            <span class="tag t-loud">Day 1</span>
+          </div>
+          <p class="t-time t-muted pad">Build skills</p>
+          <h3 class="t-h2 pad">Build skills</h3>
+          <p class="t-muted pad">Hands-on workshops and trainings, half-day or full-day, as the five summits begin.</p>
+        </article>
+        <article class="day-card">
+          <div class="photo">
+            <img src="/img/day2-reception.jpg" alt="People standing and chatting in small groups at an evening reception" width="1400" height="933" loading="lazy">
+            <span class="tag t-loud">Day 2</span>
+          </div>
+          <p class="t-time t-muted pad">Build knowledge</p>
+          <h3 class="t-h2 pad">Build knowledge</h3>
+          <p class="t-muted pad">Summit sessions through early afternoon, then you meet your mixed team.</p>
+        </article>
+        <article class="day-card">
+          <div class="photo">
+            <img src="/img/day3-high-five.jpg" alt="A man and a woman high-fiving across a work table with a laptop" width="1400" height="933" loading="lazy">
+            <span class="tag t-loud">Day 3</span>
+          </div>
+          <p class="t-time t-muted pad">Build solutions</p>
+          <h3 class="t-h2 pad">Build solutions</h3>
+          <p class="t-muted pad">The build day: mixed teams build, show what they made, and celebrate.</p>
+        </article>
+      </div>
+      <p class="t-lead measure-wide"><strong>Day 2 afternoon: meet your team.</strong> <span class="t-muted">Summits wrap up early so teams can meet over food and drinks.</span></p>
+    </section>
+  </div>
+
+  <!-- SUMMITS: two-column grid of horizontal cards -->
+  <section id="summits" class="band-raised rule-top rule-bottom" aria-labelledby="summits-h">
+    <div class="ob-wrap ob-section stack gap-7">
+      <div class="split split-end" style="gap: 16px 64px">
+        <div class="stack gap-3" style="flex: 0 1 auto">
+          <p class="t-time t-spark">Days 1 and 2 · Fall 2027</p>
+          <h2 id="summits-h" class="t-display">Five summits. One build.</h2>
+        </div>
+        <p class="t-lead t-muted" style="flex: 0 1 420px">Each one is a mini-conference for one community. Your pass gets you into all of them.</p>
+      </div>
+      <ul class="list-plain auto-grid" style="--min: 440px">
+        <li class="summit-card">
+          <div class="art art-people" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#003153" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="9" fill="#ffffff"/><circle cx="54" cy="26" r="9" fill="#ffffff"/><path d="M8 62c0-11 8-18 18-18s18 7 18 18"/><path d="M44 50c3-4 6-6 10-6 10 0 18 7 18 18"/></svg></div>
+          <div class="copy">
+            <h3 class="t-h3">People Ops Summit</h3>
+            <p class="t-mono t-muted">For experts and operators</p>
+            <p class="t-muted">The future of work and the people side of AI. A mini-conference for one community.</p>
+          </div>
+        </li>
+        <li class="summit-card">
+          <div class="art art-early" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#003153" stroke-width="3" stroke-linejoin="round"><rect x="10" y="44" width="28" height="26" rx="5" fill="#ffffff"/><rect x="42" y="44" width="28" height="26" rx="5"/><rect x="26" y="14" width="28" height="26" rx="5" fill="#ffffff"/></svg></div>
+          <div class="copy">
+            <h3 class="t-h3">Early Edge Summit</h3>
+            <p class="t-mono t-muted">For experts and operators</p>
+            <p class="t-muted">Early childhood and the programs that serve families. Presented with The Early Edge.</p>
+          </div>
+        </li>
+        <li class="summit-card">
+          <div class="art art-health" aria-hidden="true"><svg width="88" height="60" viewBox="0 0 88 60" fill="none" stroke="#003153" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 32 26 32 34 12 44 52 54 4 62 32 86 32"/></svg></div>
+          <div class="copy">
+            <h3 class="t-h3">Healthcare Summit</h3>
+            <p class="t-mono t-muted">For experts and operators</p>
+            <p class="t-muted">The daily challenges behind patient care. Your pass gets you into every summit.</p>
+          </div>
+        </li>
+        <li class="summit-card">
+          <div class="art art-ai" aria-hidden="true"><svg width="88" height="64" viewBox="0 0 88 64" fill="none" stroke-width="3" stroke-linecap="round"><path d="M14 32C34 32 30 12 44 12M14 32c20 0 16 20 30 20M44 12c14 0 10 20 30 20M44 52c14 0 10-20 30-20" stroke="#f7941f"/><circle cx="12" cy="32" r="7" fill="#ffffff"/><rect x="36" y="4" width="16" height="16" rx="4" fill="#003153" stroke="#ffffff"/><rect x="36" y="44" width="16" height="16" rx="4" fill="#003153" stroke="#ffffff"/><circle cx="76" cy="32" r="7" fill="#ffffff"/></svg></div>
+          <div class="copy">
+            <h3 class="t-h3">AI and Automation Summit</h3>
+            <p class="t-mono t-muted">For builders</p>
+            <p class="t-muted">AI agents, workflows, and vibe coding. If you can describe it, you can build it.</p>
+          </div>
+        </li>
+        <li class="summit-card">
+          <div class="art art-web" aria-hidden="true"><svg width="84" height="60" viewBox="0 0 84 60" fill="none" stroke="#003153" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 10 4 30 22 50"/><polyline points="62 10 80 30 62 50"/><line x1="50" y1="4" x2="34" y2="56"/></svg></div>
+          <div class="copy">
+            <h3 class="t-h3">Open Web Summit</h3>
+            <p class="t-mono t-muted">For builders</p>
+            <p class="t-muted">Websites and open source. Home of DrupalCamp Atlanta.</p>
+          </div>
+        </li>
+        <li class="summit-open">
+          <p class="t-h3">Don't see your industry?</p>
+          <p class="t-muted">Come as an Expert anyway. Every team needs someone who knows a real challenge.</p>
+        </li>
+      </ul>
+      <p><a class="ob-tlink" href="/summits/">See all summits</a></p>
+    </div>
+  </section>
+
+  <!-- BUILD DAY teaser -->
+  <section id="build-day" class="ob-wrap ob-section split" aria-labelledby="build-h">
+    <div class="photo-pair" style="flex: 1.2 1 480px">
+      <img class="main" src="/img/build-team-table.jpg" alt="A team of six working around a wooden table with laptops" width="1200" height="800" loading="lazy">
+      <img class="inset" src="/img/build-team-huddle.jpg" alt="Many hands stacked together in a team huddle" width="1400" height="933" loading="lazy">
+    </div>
+    <div class="stack gap-4" style="flex: 1 1 380px">
+      <p class="t-time t-spark">Day 3 · Fall 2027</p>
+      <h2 id="build-h" class="t-loud loud-title">Build day</h2>
+      <p class="pull-line">Learn first. Then build, with a team we mix on purpose.</p>
+      <p class="t-lead" style="max-width: 460px">Mixed teams build a working fix, show it off, and celebrate. Nothing pre-built. Everything gets built on site, in the open.</p>
+      <div class="actions" style="padding-top: 8px">
+        <a class="ob-btn ob-btn-out" href="/build-day/">See the full build day</a>
+        <a class="ob-tlink" href="#faq">Build day questions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSES: navy band -->
+  <section id="passes" class="band-navy on-navy" aria-labelledby="passes-h">
+    <div class="ob-wrap ob-section split" style="justify-content: space-between">
+      <div class="stack gap-6" style="flex: 1 1 560px">
+        <div class="stack gap-3">
+          <p class="t-eyebrow" style="color: var(--ob-spark-on-navy)">One pass. All three days.</p>
+          <h2 id="passes-h" class="t-display" style="color: #fff">All passes include</h2>
+        </div>
+        <ul class="list-plain auto-grid" style="--min: 180px; gap: 16px">
+          <li class="include-box">
+            <p class="t-time day">Day 1</p>
+            <p class="what"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 10.5l4 4 8-9"/></svg>Workshops and summits</p>
+            <p class="more">Hands-on trainings as the five summits begin.</p>
+          </li>
+          <li class="include-box">
+            <p class="t-time day">Day 2</p>
+            <p class="what"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 10.5l4 4 8-9"/></svg>Summits and your team</p>
+            <p class="more">Summit sessions, then meet your mixed team over food and drinks.</p>
+          </li>
+          <li class="include-box">
+            <p class="t-time day">Day 3</p>
+            <p class="what"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 10.5l4 4 8-9"/></svg>The build day</p>
+            <p class="more">Build a real fix with your team, show it, and celebrate.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <p class="t-eyebrow t-spark">Full pass · Atlanta 2027</p>
+        <p class="price">$299</p>
+        <p class="t-muted">Three days. Open to every skill level.</p>
+        <!-- TODO: point at the ticketing page once it exists. -->
+        <div style="padding-top: 8px"><a class="ob-btn ob-btn-go" href="#updates">Get your pass</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES FORM: attendee sign-up until ticketing opens (copy doc, attendee form microcopy) -->
+  <section id="updates" class="ob-wrap ob-section split" aria-labelledby="updates-h" style="align-items: flex-start">
+    <div class="stack gap-4">
+      <p class="t-eyebrow t-spark">Passes open soon</p>
+      <h2 id="updates-h" class="t-display">Your next team is people you haven't met yet.</h2>
+      <p class="t-lead t-muted measure">Join the first OpenBuild in Atlanta. Learn something new. Meet the people you'll build with. Leave with something real.</p>
+    </div>
+    <form class="form-card js-form" data-form="attendee" action="/api/forms" method="post" style="flex: 0 1 440px" novalidate>
+      <input type="hidden" name="form" value="attendee">
+      <div class="hp-field" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="field" for="a-name">First name<input id="a-name" name="name" type="text" autocomplete="given-name" required></label>
+      <label class="field" for="a-email">Email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+      <fieldset class="field">
+        <legend>I'm a</legend>
+        <label class="choice"><input type="radio" name="role" value="Builder"> Builder</label>
+        <label class="choice"><input type="radio" name="role" value="Expert"> Expert</label>
+        <label class="choice"><input type="radio" name="role" value="Operator"> Operator</label>
+      </fieldset>
+      <label class="field" for="a-summit">Summit I'm most interested in <span class="hint">(optional)</span>
+        <select id="a-summit" name="summit">
+          <option value="">No preference</option>
+          <option>People Ops Summit</option>
+          <option>Early Edge Summit</option>
+          <option>Healthcare Summit</option>
+          <option>AI and Automation Summit</option>
+          <option>Open Web Summit</option>
+        </select>
+      </label>
+      <div><button class="ob-btn ob-btn-out" type="submit">Join the first build</button></div>
+      <p class="form-note">We'll send updates about OpenBuild Atlanta. No spam, ever.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="ob-wrap split rule-top" aria-labelledby="faq-h" style="align-items: flex-start; padding-top: var(--ob-section-pad); gap: 32px 64px">
+    <h2 id="faq-h" class="t-display" style="flex: 1 1 280px">Questions</h2>
+    <div class="faq-list" style="flex: 2 1 520px">
+      <details open>
+        <summary>Is OpenBuild a conference?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p>Yes. OpenBuild includes a full conference: five summits plus hands-on workshops and trainings on Days 1 and 2. Day 3 is the build day.</p>
+      </details>
+      <details>
+        <summary>Do I need to know how to code?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p>No. If you can describe it, you can build it. Start with the beginner workshop on Day 1.</p>
+      </details>
+      <details>
+        <summary>Do I have to pick one summit?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p>No. Your pass gets you into every summit.</p>
+      </details>
+      <details>
+        <summary>Can I bring my own team?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p>No, and that's the point. OpenBuild mixes every team. You'll meet yours on the afternoon of Day 2, before the build starts.</p>
+      </details>
+      <details>
+        <summary>What do winners get?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#003153" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p>Winning teams take home contest prize money. There are no equity or VC deals attached.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOUNDING PARTNERS: option B, your block in the build -->
+  <section id="partners" class="band-200 rule-top rule-bottom" aria-labelledby="partners-h" style="margin-top: var(--ob-section-pad)">
+    <div class="ob-wrap ob-section split" style="gap: 56px 80px">
+      <div class="stack gap-5" style="flex: 1 1 520px">
+        <p class="t-time t-spark">Partners · Atlanta 2027 · San Diego 2028</p>
+        <h2 id="partners-h" class="t-display">Become a founding partner.</h2>
+        <p class="t-lead t-muted measure">OpenBuild is looking for a small group of founding partners to launch OpenBuild. They back every edition through spring 2029, four events in two cities, and hold the top tier for good.</p>
+        <p class="t-bold" style="font-size: 19px; line-height: 28px; max-width: 520px">Most sponsorships buy a logo on a wall for one weekend. This one puts your product in the build.</p>
+        <div class="actions">
+          <a class="ob-btn ob-btn-navy ob-btn-lg" href="/partners/">Become a founding partner</a>
+          <a class="ob-tlink" href="/partners/">See what partners get</a>
+        </div>
+      </div>
+      <div class="block-panel" aria-hidden="true">
+        <div class="block-grid">
+          <div class="bg-builder" style="grid-column:1;grid-row:1"></div>
+          <div class="ln" style="grid-column:2;grid-row:1"></div>
+          <div class="band-navy" style="grid-column:3/span 2;grid-row:1"></div>
+          <div class="ln" style="grid-column:1;grid-row:2"></div>
+          <div class="bg-expert" style="grid-column:2;grid-row:2"></div>
+          <div class="ln" style="grid-column:5;grid-row:2"></div>
+          <div class="bg-operator" style="grid-column:1/span 2;grid-row:3"></div>
+          <div class="ln" style="grid-column:4;grid-row:3"></div>
+          <div style="grid-column:5;grid-row:3;background:var(--ob-spark)"></div>
+          <div class="ln" style="grid-column:2;grid-row:4"></div>
+          <div class="ln-strong" style="grid-column:3/span 2;grid-row:4"></div>
+          <div class="yours" style="grid-column:3/span 2;grid-row:2">Your company</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="ob-wrap bar">
+    <div class="stack gap-1">
+      <a class="brand" href="/">OpenBuild</a>
+      <p class="t-mono t-muted">A conference and build event · Atlanta · Fall 2027</p>
+    </div>
+    <nav class="site-nav" aria-label="Footer">
+      <a class="navlink" href="/#program">Program</a>
+      <a class="navlink" href="/summits/">Summits</a>
+      <a class="navlink" href="/build-day/">Build day</a>
+      <a class="navlink" href="/partners/">Partners</a>
+      <a class="navlink" href="/speak/">Speak</a>
+      <a class="navlink" href="/#faq">FAQ</a>
+    </nav>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
