@@ -113,33 +113,34 @@
   }
 }
 
-/* Dark mode follows the visitor's system setting. Navy bands stay navy (they sit a
-   step lighter than the dark page), so anything drawn "on navy" works in both modes. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ob-surface-100: #001e33;
-    --ob-surface-200: #0a2b45;
-    --ob-surface-raised: #113755;
-    --ob-ink: #ffffff;
-    --ob-ink-muted: #c9d6e2;
-    --ob-line: #24476a;
-    --ob-line-strong: #6e8aa3;
-    --ob-line-warm: #2e5578;
-    --ob-emboss-shade: rgba(0, 0, 0, .45);
-    --ob-emboss-light: rgba(255, 255, 255, .08);
-    --ob-spark: #ff7a5c;
-    --ob-spark-hover: #ff9478;
-    --ob-spark-tint: #3a2220;
-    --ob-builder-text: #ffa94d;
-    --ob-on-builder-text: #001e33;
-    --ob-expert-text: #ff6fa5;
-    --ob-operator-text: #8fb2ff;
-    --ob-art-ai: #1f5a85;          /* navy art tiles need a lift to show on the dark page */
-    --ob-focus: #ffd700;
-    --ob-danger: #ff8a80;
-    --ob-field-bg: #001e33;
-    --ob-tag-bg: #001e33;
-    --ob-shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
-    --ob-shadow-float: 0 16px 40px rgba(0, 0, 0, .45);
-  }
+/* Dark mode. A tiny script in head.html sets data-theme="dark" from the visitor's saved choice
+   (the header toggle) or, if they haven't chosen, their system setting. Navy bands stay navy
+   (they sit a step lighter than the dark page), so anything drawn "on navy" works in both modes. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ob-surface-100: #001e33;
+  --ob-surface-200: #0a2b45;
+  --ob-surface-raised: #113755;
+  --ob-ink: #ffffff;
+  --ob-ink-muted: #c9d6e2;
+  --ob-line: #24476a;
+  --ob-line-strong: #6e8aa3;
+  --ob-line-warm: #2e5578;
+  --ob-emboss-shade: rgba(0, 0, 0, .45);
+  --ob-emboss-light: rgba(255, 255, 255, .08);
+  --ob-spark: #ff7a5c;
+  --ob-spark-hover: #ff9478;
+  --ob-spark-tint: #3a2220;
+  --ob-builder-text: #ffa94d;
+  --ob-on-builder-text: #001e33;
+  --ob-expert-text: #ff6fa5;
+  --ob-operator-text: #8fb2ff;
+  --ob-art-ai: #1f5a85;          /* navy art tiles need a lift to show on the dark page */
+  --ob-focus: #ffd700;
+  --ob-danger: #ff8a80;
+  --ob-field-bg: #001e33;
+  --ob-tag-bg: #001e33;
+  --ob-shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+  --ob-shadow-float: 0 16px 40px rgba(0, 0, 0, .45);
 }

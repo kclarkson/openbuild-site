@@ -158,6 +158,30 @@ a:hover { color: var(--ob-spark-hover); }
 .site-header--on-navy .navlink { color: #fff; }
 .site-header--on-navy .navlink:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
 
+/* ---------- Light/dark toggle (top right of the header) ---------- */
+.site-header .bar { justify-content: flex-start; }
+.site-header .bar > .brand { margin-right: auto; }
+.theme-toggle {
+  flex-shrink: 0; width: 44px; height: 44px; padding: 0; margin-left: -12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: transparent; color: var(--ob-ink); cursor: pointer;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover { background: color-mix(in srgb, currentColor 12%, transparent); border-color: currentColor; }
+.site-header--on-navy .theme-toggle { color: #fff; }
+.theme-toggle .i-sun, :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+@media (max-width: 991.98px) {
+  /* On phones it sits just left of the Menu button, all on one line. */
+  .site-header .bar { flex-wrap: nowrap; column-gap: 10px; }
+  .theme-toggle { order: 1; margin-left: 0; }
+  .menu-toggle { order: 2; flex-shrink: 0; }
+}
+@media (max-width: 389.98px) {
+  .site-header .bar > .brand { font-size: 24px; gap: 8px; }
+}
+
 /* ---------- Mobile menu: Bootstrap .offcanvas-lg, full screen below 992px ---------- */
 .menu-toggle, .menu-close {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
