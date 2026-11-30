@@ -18,7 +18,8 @@ allowContent = [".*"]
 min = "0.170.1"
 
 [params]
-ogImage = "img/og-image.jpg"
+# The ?v= number makes social apps fetch the new image; bump it when the image changes.
+ogImage = "img/og-image.jpg?v=2"
 tagline = "A conference and build event · Atlanta · Fall 2027"
 
 # The button at the end of the main nav. When the call for proposals closes,

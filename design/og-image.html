@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  Source for static/img/og-image.jpg (1200x630, the social preview image).
+  Regenerate with:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+      --window-size=1200,630 --virtual-time-budget=5000 \
+      --screenshot=design/og-image.png design/og-image.html
+    sips -s format jpeg -s formatOptions 85 design/og-image.png --out static/img/og-image.jpg
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .card {
+    position: relative; width: 1200px; height: 630px; box-sizing: border-box;
+    padding: 0 56px 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center;
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif; color: #fbf9f4;
+    background-color: #003153;
+    /* Navy over the Atlanta skyline, darkest behind the text. The skyline sits high and the
+       text stays clear of the bottom, where some apps lay the page title over the image. */
+    background-image:
+      linear-gradient(180deg, rgba(0, 49, 83, .35) 0%, rgba(0, 49, 83, .7) 55%, rgba(0, 49, 83, .55) 100%),
+      url("../assets/img/atlanta-skyline.jpg");
+    background-size: cover; background-position: center 80%;
+  }
+  .word {
+    font-weight: 900; font-stretch: 110%; line-height: .86; letter-spacing: -.02em;
+    text-transform: uppercase; white-space: nowrap; margin: 0;
+  }
+  .name { font-size: 140px; color: rgba(251, 249, 244, .55); }
+  .when { font-size: 96px; color: #fff; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="word name" id="name">OpenBuild</p>
+    <p class="word when" id="when">Atlanta · Fall 2027</p>
+  </div>
+  <script>
+    // Both lines share one width, so the date reads as large as the name.
+    document.fonts.ready.then(function () {
+      var target = 860;
+      ["name", "when"].forEach(function (id) {
+        var el = document.getElementById(id);
+        var size = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = (size * target / el.scrollWidth) + "px";
+      });
+    });
+  </script>
+</body>
+</html>
