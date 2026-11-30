@@ -1,7 +1,9 @@
 {{- $is404 := eq .Kind "404" -}}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+{{- /* The site has its own dark theme; this stops Dark Reader (and Firefox Night Mode, built on it) re-darkening it. */}}
+  <meta name="darkreader-lock">
   <title>{{ if $is404 }}Page not found | {{ site.Title }}{{ else }}{{ .Title }}{{ end }}</title>
 {{- if $is404 }}
   <meta name="robots" content="noindex">

@@ -18,12 +18,16 @@
   --ob-ink-inverse-muted: #c9d6e2;
   --ob-line: #e3dccb;
   --ob-line-strong: #6e8aa3;
+  --ob-line-warm: #d6cdb8;        /* puzzle-piece outlines */
+  --ob-emboss-shade: rgba(0, 49, 83, .22);  /* mobile menu separators: line ... */
+  --ob-emboss-light: #ffffff;               /* ... and the highlight under it */
 
   /* Brand accents */
   --ob-spark: #c8432f;            /* eyebrows, links. Never buttons. */
   --ob-spark-hover: #a8361f;
   --ob-spark-on-navy: #ff9d85;    /* spark text on surface-inverse */
   --ob-on-spark: #ffffff;
+  --ob-spark-tint: #fff4ef;
   --ob-go: #2b8035;               /* the one primary button per page */
   --ob-go-hover: #236b2c;
   --ob-on-go: #ffffff;
@@ -32,6 +36,7 @@
   --ob-builder: #f7941f;
   --ob-builder-text: #9a4f00;
   --ob-builder-tint: #fdebd3;
+  --ob-on-builder-text: #ffffff;  /* text on a solid --ob-builder-text button */
   --ob-expert: #bc0e5b;
   --ob-expert-text: #bc0e5b;
   --ob-expert-tint: #f9dce7;
@@ -52,6 +57,8 @@
   --ob-focus: #003153;
   --ob-focus-on-navy: #fbf9f4;
   --ob-danger: #b42318;
+  --ob-field-bg: #ffffff;
+  --ob-tag-bg: #ffffff;
 
   /* Type */
   --ob-font-sans: Archivo, "Helvetica Neue", Arial, sans-serif;
@@ -106,17 +113,33 @@
   }
 }
 
-/* Dark values are kept for later. The site ships light only in v1. */
-[data-bs-theme="dark"] {
-  --ob-surface-100: #001e33;
-  --ob-surface-200: #0a2b45;
-  --ob-surface-raised: #113755;
-  --ob-surface-inverse: #f3f0e8;
-  --ob-ink: #f6f1e7;
-  --ob-ink-muted: #a9baca;
-  --ob-ink-inverse: #001e33;
-  --ob-line: #24476a;
-  --ob-spark: #ff7a5c;
-  --ob-spark-hover: #ff9478;
-  --ob-focus: #ffd700;
+/* Dark mode follows the visitor's system setting. Navy bands stay navy (they sit a
+   step lighter than the dark page), so anything drawn "on navy" works in both modes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ob-surface-100: #001e33;
+    --ob-surface-200: #0a2b45;
+    --ob-surface-raised: #113755;
+    --ob-ink: #ffffff;
+    --ob-ink-muted: #c9d6e2;
+    --ob-line: #24476a;
+    --ob-line-strong: #6e8aa3;
+    --ob-line-warm: #2e5578;
+    --ob-emboss-shade: rgba(0, 0, 0, .45);
+    --ob-emboss-light: rgba(255, 255, 255, .08);
+    --ob-spark: #ff7a5c;
+    --ob-spark-hover: #ff9478;
+    --ob-spark-tint: #3a2220;
+    --ob-builder-text: #ffa94d;
+    --ob-on-builder-text: #001e33;
+    --ob-expert-text: #ff6fa5;
+    --ob-operator-text: #8fb2ff;
+    --ob-art-ai: #1f5a85;          /* navy art tiles need a lift to show on the dark page */
+    --ob-focus: #ffd700;
+    --ob-danger: #ff8a80;
+    --ob-field-bg: #001e33;
+    --ob-tag-bg: #001e33;
+    --ob-shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+    --ob-shadow-float: 0 16px 40px rgba(0, 0, 0, .45);
+  }
 }

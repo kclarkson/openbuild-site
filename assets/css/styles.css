@@ -111,12 +111,12 @@ a:hover { color: var(--ob-spark-hover); }
 .ob-btn-go { background: var(--ob-go); color: var(--ob-on-go); }
 .ob-btn-go:hover { background: var(--ob-go-hover); color: var(--ob-on-go); }
 .ob-btn-out { background: transparent; color: var(--ob-ink); border-color: var(--ob-ink); }
-.ob-btn-out:hover { background: var(--ob-ink); color: var(--ob-ink-inverse); }
+.ob-btn-out:hover { background: var(--ob-ink); color: var(--ob-surface-100); }
 .ob-btn-inv { background: transparent; color: #fff; border-color: #fff; }
-.ob-btn-inv:hover { background: #fff; color: var(--ob-ink); }
+.ob-btn-inv:hover { background: #fff; color: var(--ob-surface-inverse); }
 /* Burnt-orange outline: the second button in a page-section pair (first is .ob-btn-out). */
 .ob-btn-orange { background: transparent; color: var(--ob-builder-text); border-color: var(--ob-builder-text); }
-.ob-btn-orange:hover { background: var(--ob-builder-text); color: #fff; }
+.ob-btn-orange:hover { background: var(--ob-builder-text); color: var(--ob-on-builder-text); }
 .ob-btn-navy { background: var(--ob-surface-inverse); color: #fff; }
 .ob-btn-navy:hover { background: #00243d; color: #fff; }
 .ob-tlink {
@@ -184,7 +184,7 @@ a:hover { color: var(--ob-spark-hover); }
   /* Embossed separators: a dark line with a white highlight under it. */
   .site-menu .navlink {
     color: var(--ob-ink); font-size: var(--ob-fs-h1); line-height: var(--ob-lh-h1); font-weight: 800; letter-spacing: -.02em;
-    min-height: 64px; border-bottom: 1px solid rgba(0, 49, 83, .22); box-shadow: 0 1px 0 #fff;
+    min-height: 64px; border-bottom: 1px solid var(--ob-emboss-shade); box-shadow: 0 1px 0 var(--ob-emboss-light);
   }
   .site-menu .navlink:hover { color: var(--ob-spark); text-decoration: none; }
   .site-menu .navlink[aria-current="page"] { color: var(--ob-spark); text-decoration: none; }
@@ -278,7 +278,7 @@ a:hover { color: var(--ob-spark-hover); }
   .piece + .piece { margin-left: 0; }
   .piece svg { display: none; }
   .piece .piece-body, .piece:first-child .piece-body {
-    padding: 14px 18px; border: 1.5px solid #d6cdb8; border-radius: 12px; background: var(--ob-surface-100);
+    padding: 14px 18px; border: 1.5px solid var(--ob-line-warm); border-radius: 12px; background: var(--ob-surface-100);
   }
 }
 
@@ -316,7 +316,7 @@ a:hover { color: var(--ob-spark-hover); }
 .day-card .photo { position: relative; margin-bottom: 8px; }
 .day-card img { width: 100%; height: 260px; object-fit: cover; border-radius: var(--ob-radius-button); }
 .day-card .tag {
-  position: absolute; left: 12px; top: 12px; background: #fff; color: var(--ob-ink);
+  position: absolute; left: 12px; top: 12px; background: var(--ob-tag-bg); color: var(--ob-ink);
   border-radius: var(--ob-radius-sm); padding: 4px 12px; font-size: 28px; line-height: 32px;
 }
 .day-card .pad { padding: 0 8px; }
@@ -437,7 +437,7 @@ a:hover { color: var(--ob-spark-hover); }
 .block-grid .ln { border: 2px solid var(--ob-line); }
 .block-grid .ln-strong { border: 2px solid var(--ob-ink); }
 .block-grid .yours {
-  border: 2.5px dashed var(--ob-spark); background: #fff4ef; display: flex; align-items: center; justify-content: center;
+  border: 2.5px dashed var(--ob-spark); background: var(--ob-spark-tint); display: flex; align-items: center; justify-content: center;
   color: var(--ob-spark-hover); font-family: var(--ob-font-mono); font-size: var(--ob-fs-mono); font-weight: 500;
 }
 @media (max-width: 575.98px) {
@@ -538,7 +538,7 @@ a:hover { color: var(--ob-spark-hover); }
 .field input, .field select, .field textarea {
   font: inherit; font-size: 16px; font-weight: 400; min-height: 48px; padding: 10px 14px;
   border: 1.5px solid var(--ob-line-strong); border-radius: var(--ob-radius-sm);
-  background: #fff; color: var(--ob-ink); box-sizing: border-box; width: 100%;
+  background: var(--ob-field-bg); color: var(--ob-ink); box-sizing: border-box; width: 100%;
 }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 1px; }
