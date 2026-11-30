@@ -210,13 +210,17 @@ a:hover { color: var(--ob-spark-hover); }
   position: relative; overflow: hidden; isolation: isolate;
   color: var(--ob-ink-inverse); min-height: 720px;
   background-color: var(--ob-surface-inverse);
+}
+/* Stacking inside the hero: photo, then the navy gradient, then the big city name, then content. */
+.hero-photo img {
+  position: absolute; z-index: -3; right: 0; top: -3%;
+  height: 105%; width: auto; max-width: none;
+}
+.hero-city::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background-image:
     linear-gradient(180deg, rgba(0, 49, 83, .72) 0, rgba(0, 49, 83, 0) 170px),
-    linear-gradient(90deg, #003153 0%, #003153 calc(100% - 860px), rgba(0, 49, 83, .55) calc(100% - 640px), rgba(0, 49, 83, .2) calc(100% - 420px), rgba(0, 49, 83, .15) 100%),
-    var(--hero-img);
-  background-repeat: no-repeat;
-  background-size: auto 105%;
-  background-position: right 60%;
+    linear-gradient(90deg, #003153 0%, #003153 calc(100% - 860px), rgba(0, 49, 83, .55) calc(100% - 640px), rgba(0, 49, 83, .2) calc(100% - 420px), rgba(0, 49, 83, .15) 100%);
 }
 .hero-city .city {
   position: absolute; right: 24px; bottom: 70px; z-index: -1;
@@ -229,8 +233,8 @@ a:hover { color: var(--ob-spark-hover); }
 .hero-city .t-eyebrow { color: #ff7a5c; }
 .hero-city .t-lead { max-width: 620px; }
 @media (max-width: 991.98px) {
-  .hero-city { background-size: cover; background-position: 70% center;
-    background-image: linear-gradient(90deg, rgba(0, 49, 83, .94) 0%, rgba(0, 49, 83, .8) 60%, rgba(0, 49, 83, .55) 100%), var(--hero-img-sm); }
+  .hero-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+  .hero-city::before { background-image: linear-gradient(90deg, rgba(0, 49, 83, .94) 0%, rgba(0, 49, 83, .8) 60%, rgba(0, 49, 83, .55) 100%); }
   .hero-city h1 { font-size: 52px; line-height: 56px; }
   .hero-city .city { display: none; }
 }

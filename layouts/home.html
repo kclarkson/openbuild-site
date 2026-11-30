@@ -2,7 +2,12 @@
 {{- /* HERO: Atlanta photo under a navy gradient. This page's one navy hero. */}}
 {{- with .Params.hero }}
 {{- $bg := partial "hero-bg.html" .image }}
-<header class="hero-city on-navy" style="--hero-img: url({{ $bg.large }}); --hero-img-sm: url({{ $bg.small }})">
+<header class="hero-city on-navy">
+  {{- /* A real image, not a CSS background, so browser dark modes and add-ons don't drop it. */}}
+  <picture class="hero-photo" aria-hidden="true">
+    <source media="(max-width: 991.98px)" srcset="{{ $bg.small }}">
+    <img src="{{ $bg.large }}" alt="" fetchpriority="high">
+  </picture>
   <p class="city" aria-hidden="true">{{ .city }}</p>
   <div class="site-header site-header--on-navy">
     {{ partial "nav-main.html" (dict "page" $ "onNavy" true) }}

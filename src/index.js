@@ -73,7 +73,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.hostname === "www.theopenbuild.com") {
+    // One canonical address: https and no www. Only Cloudflare's edge sends CF-Visitor,
+    // so `wrangler dev` (which also sees the theopenbuild.com hostname) is left alone.
+    const visitor = request.headers.get("CF-Visitor");
+    const isProd = visitor !== null;
+    const isHttp = isProd && visitor.includes('"http"');
+    if (isProd && (isHttp || url.hostname === "www.theopenbuild.com")) {
+      url.protocol = "https:";
       url.hostname = "theopenbuild.com";
       return Response.redirect(url.toString(), 301);
     }
@@ -85,14 +91,17 @@ export default {
       return handleForm(request, env);
     }
 
-    const res = await env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    const res = new Response(asset.body, asset);
+
+    // Tell browsers to always use https for this site, so a typed or bookmarked
+    // http:// address never loads insecurely after the first visit.
+    if (isProd) res.headers.set("Strict-Transport-Security", "max-age=31536000");
 
     // Hugo puts a content hash in the names of the built CSS and resized images,
     // so a changed file always gets a new URL and these can be cached for a year.
     if (res.ok && FINGERPRINTED.test(url.pathname)) {
-      const cached = new Response(res.body, res);
-      cached.headers.set("Cache-Control", "public, max-age=31536000, immutable");
-      return cached;
+      res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }
     return res;
   },
