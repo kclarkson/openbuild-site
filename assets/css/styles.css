@@ -629,5 +629,33 @@ fieldset.field legend { font-weight: 700; font-size: 15px; margin-bottom: 6px; f
   padding: 28px; display: flex; flex-direction: column; gap: 10px;
 }
 
+/* ---------- Sponsors page ---------- */
+.sponsor-points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--ob-ink-muted); }
+.sponsor-points strong { color: var(--ob-ink); }
+.season-list li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--ob-line); }
+.season-list li span:last-child { font-weight: 700; }
+/* A real table on desktop; below 768px each level becomes a card. */
+.levels-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ob-ink); }
+.levels-table th, .levels-table td { text-align: left; vertical-align: top; padding: 20px 24px 20px 0; border-bottom: 1px solid var(--ob-line); }
+.levels-table thead th { font-family: var(--ob-font-mono); font-size: var(--ob-fs-mono); font-weight: 500; color: var(--ob-ink-muted); padding-top: 14px; padding-bottom: 14px; }
+.levels-table .lvl { font-size: var(--ob-fs-h3); line-height: var(--ob-lh-h3); font-weight: 800; width: 18%; }
+.levels-table td:nth-child(2) { font-weight: 700; width: 28%; }
+.levels-table td:last-child { color: var(--ob-ink-muted); padding-right: 0; }
+@media (max-width: 767.98px) {
+  .levels-table, .levels-table tbody, .levels-table tr, .levels-table th, .levels-table td { display: block; width: auto !important; }
+  .levels-table { border-top: 0; }
+  .levels-table thead { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .levels-table tbody { display: grid; gap: 16px; }
+  .levels-table tr {
+    background: var(--ob-surface-100); border: 2px solid var(--ob-ink); border-radius: var(--ob-radius-lg);
+    padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .levels-table th, .levels-table td { border: 0; padding: 0; }
+  .levels-table td::before {
+    content: attr(data-label); display: block; font-family: var(--ob-font-mono); font-size: var(--ob-fs-mono);
+    font-weight: 500; color: var(--ob-ink-muted); margin-bottom: 2px;
+  }
+}
+
 /* ---------- 404 ---------- */
 .not-found { padding-top: 120px; padding-bottom: 120px; }
