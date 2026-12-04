@@ -80,3 +80,4 @@ The call for proposals band. All params are optional: `eyebrow`, `heading`, `lea
 - Bootstrap's JS (5.3.8, from jsDelivr) and `/js/site.js` load on every page.
 - The Worker in `src/index.js` caches the fingerprinted CSS and the resized images for a year.
 - Hugo builds `sitemap.xml`. Pages are picked up automatically.
+- Dark mode: a script in `head.html` sets `data-theme` on `<html>` from the visitor's saved choice, otherwise their system setting. The moon/sun button in the header switches and remembers it. Dark colours live in `tokens.css` under `:root[data-theme="dark"]`; add a dark value there for any new colour token.

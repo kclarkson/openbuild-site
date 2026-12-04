@@ -4,6 +4,8 @@
   <meta name="color-scheme" content="light dark">
 {{- /* The site has its own dark theme; this stops Dark Reader (and Firefox Night Mode, built on it) re-darkening it. */}}
   <meta name="darkreader-lock">
+{{- /* Pick the theme before anything paints: the visitor's saved choice, else their system setting. */}}
+  <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>{{ if $is404 }}Page not found | {{ site.Title }}{{ else }}{{ .Title }}{{ end }}</title>
 {{- if $is404 }}
   <meta name="robots" content="noindex">

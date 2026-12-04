@@ -74,3 +74,38 @@
     offcanvas.hide();
   });
 })();
+
+// Light/dark toggle. head.html sets data-theme before paint; this flips it and remembers the choice.
+// Until the visitor picks one, the site keeps following their system setting.
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll(".theme-toggle");
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function saved() {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  }
+
+  function apply(theme) {
+    root.dataset.theme = theme;
+    var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    });
+  }
+
+  apply(root.dataset.theme === "dark" ? "dark" : "light");
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  });
+
+  system.addEventListener("change", function (event) {
+    if (!saved()) apply(event.matches ? "dark" : "light");
+  });
+})();
