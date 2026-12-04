@@ -657,5 +657,11 @@ fieldset.field legend { font-weight: 700; font-size: 15px; margin-bottom: 6px; f
   }
 }
 
+/* Speak page themes table: the sponsor levels table, with four columns. */
+.theme-table .lvl { width: 20%; }
+.theme-table td:nth-child(2) { width: 16%; }
+.theme-table td:nth-child(3) { color: var(--ob-ink-muted); }
+.theme-table td:last-child { color: var(--ob-ink); }
+
 /* ---------- 404 ---------- */
 .not-found { padding-top: 120px; padding-bottom: 120px; }
