@@ -44,8 +44,8 @@ name = "Build day"
 pageRef = "/build-day"
 weight = 30
 [[menus.main]]
-name = "Partners"
-pageRef = "/partners"
+name = "Sponsor"
+pageRef = "/sponsors"
 weight = 40
 [[menus.main]]
 name = "FAQ"
@@ -65,9 +65,13 @@ name = "Build day"
 pageRef = "/build-day"
 weight = 30
 [[menus.footer]]
-name = "Partners"
-pageRef = "/partners"
+name = "Sponsor"
+pageRef = "/sponsors"
 weight = 40
+[[menus.footer]]
+name = "Founding partners"
+pageRef = "/partners"
+weight = 45
 [[menus.footer]]
 name = "Call for proposals"
 pageRef = "/speak"

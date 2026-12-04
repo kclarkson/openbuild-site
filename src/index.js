@@ -1,6 +1,6 @@
 // Redirect www to the apex domain, handle form posts, then serve static assets from ./public.
 //
-// Forms: the attendee, partner, speaker and leadership forms POST to /api/forms. The Worker checks the
+// Forms: the attendee, partner, sponsor, speaker and leadership forms POST to /api/forms. The Worker checks the
 // fields and forwards the submission as JSON to FORM_WEBHOOK_URL (set it with
 // `npx wrangler secret put FORM_WEBHOOK_URL`, for example an n8n or Zapier webhook).
 // Until that secret is set, the forms answer with a friendly "not open yet" message.
@@ -8,6 +8,7 @@
 const FORMS = {
   attendee: { required: ["name", "email"], ok: "Thanks. We'll send you updates about OpenBuild Atlanta." },
   partner: { required: ["name", "email", "company"], ok: "Thanks. We'll be in touch about partnering." },
+  sponsor: { required: ["name", "email", "company"], ok: "Thanks! The prospectus is on its way. If you checked founding partner, we'll also set up a 20-minute call." },
   leadership: { required: ["name", "email", "title", "organization"], ok: "Thanks. We'll be in touch about your Leadership Summit seat." },
   speaker: { required: ["name", "email", "summit", "theme", "type", "title", "about"], ok: "Thanks. Your proposal is in." },
 };

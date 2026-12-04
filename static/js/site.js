@@ -1,4 +1,4 @@
-// Sends the attendee, partner and speaker forms to /api/forms without a page reload.
+// Sends the attendee, partner, sponsor, leadership and speaker forms to /api/forms without a page reload.
 // Without JavaScript the forms still post normally and the Worker redirects back.
 (function () {
   var forms = document.querySelectorAll("form.js-form");
@@ -107,5 +107,42 @@
 
   system.addEventListener("change", function (event) {
     if (!saved()) apply(event.matches ? "dark" : "light");
+  });
+})();
+
+// Sponsor form: "I'm interested in founding" links tick the founding box on the way to the form,
+// as does arriving with ?founding=1 (the link from the founding partners page).
+// UTM tags from the landing URL ride along in hidden fields so outbound campaigns can be tracked.
+(function () {
+  var form = document.querySelector('form[data-form="sponsor"]');
+  if (!form) return;
+  var box = form.querySelector('input[name="founding"]');
+  var params = new URLSearchParams(location.search);
+
+  if (box && params.get("founding") === "1") box.checked = true;
+  document.querySelectorAll(".js-founding").forEach(function (link) {
+    link.addEventListener("click", function () { if (box) box.checked = true; });
+  });
+
+  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (key) {
+    var field = form.querySelector('input[name="' + key + '"]');
+    var value = params.get(key);
+    try {
+      if (value) sessionStorage.setItem(key, value);
+      else value = sessionStorage.getItem(key);
+    } catch (e) {}
+    if (field && value) field.value = value;
+  });
+
+  // form.reset() clears hidden fields too, so put the UTM values back after a send.
+  form.addEventListener("reset", function () {
+    setTimeout(function () {
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (key) {
+        var field = form.querySelector('input[name="' + key + '"]');
+        var value = null;
+        try { value = sessionStorage.getItem(key) || params.get(key); } catch (e) { value = params.get(key); }
+        if (field && value) field.value = value;
+      });
+    });
   });
 })();
