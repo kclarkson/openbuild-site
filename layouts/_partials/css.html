@@ -1,0 +1,11 @@
+{{- /*
+  The site's one stylesheet: Bootstrap (trimmed to the classes in use), fonts, tokens and styles.
+  Deferred until every page is rendered, so hugo_stats.json lists every class.
+  Production builds minify and fingerprint it.
+*/ -}}
+{{- with (templates.Defer (dict "key" "site-css")) }}
+{{- $bootstrap := resources.Get "css/bootstrap.css" | css.PostCSS }}
+{{- $css := slice $bootstrap (resources.Get "css/fonts.css") (resources.Get "css/tokens.css") (resources.Get "css/styles.css") | resources.Concat "css/site.css" }}
+{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- end }}

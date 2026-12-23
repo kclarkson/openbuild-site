@@ -21,18 +21,13 @@
   <meta name="twitter:card" content="summary_large_image">
 {{- end }}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-{{- /* tokens.css and styles.css are combined; production builds minify and fingerprint them. */}}
-{{- $css := slice (resources.Get "css/tokens.css") (resources.Get "css/styles.css") | resources.Concat "css/site.css" }}
-{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-v25.woff2" crossorigin>
+{{ partial "css.html" . }}
 {{- with .Params.hero }}{{ with .image }}
 {{- $bg := partial "hero-bg.html" . }}
-  <link rel="preload" as="image" href="{{ $bg.large }}" media="(min-width: 992px)">
-  <link rel="preload" as="image" href="{{ $bg.small }}" media="(max-width: 991.98px)">
+  <link rel="preload" as="image" href="{{ $bg.large }}" media="(min-width: 992px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ $bg.medium }}" media="(min-width: 576px) and (max-width: 991.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ $bg.small }}" media="(max-width: 575.98px)" fetchpriority="high">
 {{- end }}{{ end }}
 {{- with .Params.schema }}
 {{ partial (printf "schema/%s.html" .) $ }}

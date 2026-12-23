@@ -14,7 +14,7 @@ const FORMS = {
 };
 
 const MAX_FIELD = 5000;
-const FINGERPRINTED = /^\/(css\/site\.min\.[0-9a-f]{64}\.css|img\/[^/]+_hu_[0-9a-f]+\.webp)$/;
+const FINGERPRINTED = /^\/(css\/site\.min\.[0-9a-f]{64}\.css|img\/[^/]+_hu_[0-9a-f]+\.webp|fonts\/[^/]+\.woff2)$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function reply(request, status, message) {
@@ -102,6 +102,7 @@ export default {
 
     // Hugo puts a content hash in the names of the built CSS and resized images,
     // so a changed file always gets a new URL and these can be cached for a year.
+    // Font files carry a version in their names for the same reason.
     if (res.ok && FINGERPRINTED.test(url.pathname)) {
       res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }

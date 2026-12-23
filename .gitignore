@@ -7,6 +7,7 @@ node_modules/
 public/
 resources/
 .hugo_build.lock
+hugo_stats.json
 
 # Rendered from design/og-image.html
 design/og-image.png

@@ -13,9 +13,33 @@ disableHugoGeneratorInject = true
 [security]
 allowContent = [".*"]
 
+# hugo_stats.json lists every tag, class and id on the site. postcss.config.js uses it
+# to drop the Bootstrap CSS nobody uses.
+[build]
+[build.buildStats]
+enable = true
+# When the list changes, `hugo server` rebuilds the CSS.
+[[build.cachebusters]]
+source = "assets/notwatching/hugo_stats\\.json"
+target = "css"
+[[build.cachebusters]]
+source = "postcss\\.config\\.js"
+target = "css"
+
 # Fail the build on an older Hugo.
+[module]
 [module.hugoVersion]
 min = "0.170.1"
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "node_modules/bootstrap/dist/css/bootstrap.css"
+target = "assets/css/bootstrap.css"
+[[module.mounts]]
+source = "hugo_stats.json"
+target = "assets/notwatching/hugo_stats.json"
+disableWatch = true
 
 [params]
 # The ?v= number makes social apps fetch the new image; bump it when the image changes.

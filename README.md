@@ -5,7 +5,7 @@ The theopenbuild.com site. Hugo builds the HTML, and a Cloudflare Worker serves 
 ## Setup
 
 - Hugo v0.170.1 or later (`brew install hugo`). The build fails on anything older.
-- Node, then run `npm install` to get Wrangler
+- Node 22 or later, then run `npm install` to get Wrangler, Bootstrap and the CSS trimmer. The Hugo build fails without it.
 
 ## Commands
 
@@ -29,7 +29,8 @@ The theopenbuild.com site. Hugo builds the HTML, and a Cloudflare Worker serves 
 | Shortcodes for page bodies (`img`, `cfp`) | `layouts/_shortcodes/` |
 | Page shell | `layouts/baseof.html`; `home.html`, `page.html` and `404.html` fill it in |
 | Home page JSON-LD | `layouts/_partials/schema/home.html`, turned on by `schema = "home"` |
-| CSS (`tokens.css` holds the design tokens as CSS variables) | `assets/css/`, combined, minified and fingerprinted at build |
+| CSS (`tokens.css` holds the design tokens as CSS variables) | `assets/css/`, combined with trimmed Bootstrap, minified and fingerprinted at build |
+| Fonts | `static/fonts/`, declared in `assets/css/fonts.css` |
 | Photos | `assets/img/`, resized to WebP at build |
 | JS, favicon, OG image, robots.txt | `static/` (served as-is) |
 
@@ -72,12 +73,20 @@ Outputs a WebP `<img>` with a `srcset` at 480, 800, 1200 and 1600px (never wider
 ```
 The call for proposals band. All params are optional: `eyebrow`, `heading`, `lead`, `label` (button text), `url` (defaults to `/speak/`).
 
+## Using more of Bootstrap
+
+The build trims Bootstrap's CSS to what the site uses. Use any Bootstrap class in a template or page and its CSS is included on the next build. This happens in `npm run dev` and `hugo server` too, so a missing style shows up locally.
+
+The exception is classes that only Bootstrap's JavaScript adds, like `modal-backdrop`. Add those to `safelist` in `postcss.config.js`; the comments there list the common ones. If a new class on a table cell doesn't show up in `hugo server`, restart it.
+
+When you upgrade Bootstrap, change the version in both `package.json` (CSS) and `layouts/baseof.html` (JS).
+
 ## Notes
 
 - Nav links that start with `/#` point at sections of the home page. On the home page itself they render as `#section`.
 - `aria-current="page"` is set on the link to the current page, in both the main and footer navs.
 - Below 992px the main nav moves into a full-screen Bootstrap offcanvas menu (`.offcanvas-lg`). `site.js` closes the menu before it scrolls to a section on the same page.
 - Bootstrap's JS (5.3.8, from jsDelivr) and `/js/site.js` load on every page.
-- The Worker in `src/index.js` caches the fingerprinted CSS and the resized images for a year.
+- The Worker in `src/index.js` caches the fingerprinted CSS, the resized images and the fonts for a year. Give a changed font file a new name.
 - Hugo builds `sitemap.xml`. Pages are picked up automatically.
 - Dark mode: a script in `head.html` sets `data-theme` on `<html>` from the visitor's saved choice, otherwise their system setting. The moon/sun button in the header switches and remembers it. Dark colours live in `tokens.css` under `:root[data-theme="dark"]`; add a dark value there for any new colour token.

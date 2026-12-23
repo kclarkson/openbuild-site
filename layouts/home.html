@@ -5,7 +5,8 @@
 <header class="hero-city on-navy">
   {{- /* A real image, not a CSS background, so browser dark modes and add-ons don't drop it. */}}
   <picture class="hero-photo" aria-hidden="true">
-    <source media="(max-width: 991.98px)" srcset="{{ $bg.small }}">
+    <source media="(max-width: 575.98px)" srcset="{{ $bg.small }}">
+    <source media="(max-width: 991.98px)" srcset="{{ $bg.medium }}">
     <img src="{{ $bg.large }}" alt="" fetchpriority="high">
   </picture>
   <p class="city" aria-hidden="true">{{ .city }}</p>
