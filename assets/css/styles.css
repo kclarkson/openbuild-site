@@ -252,8 +252,8 @@ a:hover { color: var(--ob-spark-hover); }
   color: rgba(251, 249, 244, .28); white-space: nowrap; pointer-events: none; user-select: none;
 }
 .hero-city .hero-body { padding-top: 48px; padding-bottom: 152px; }
-.hero-city .hero-copy { max-width: 800px; }
-.hero-city h1 { color: #fff; font-size: 75px; line-height: 78px; letter-spacing: -.03em; font-weight: 800; }
+.hero-city .hero-copy { max-width: 860px; }
+.hero-city h1 { color: #fff; font-size: 75px; line-height: 78px; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
 .hero-city .t-eyebrow { color: #ff7a5c; }
 .hero-city .t-lead { max-width: 620px; }
 @media (max-width: 991.98px) {
